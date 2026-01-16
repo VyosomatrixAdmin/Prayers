@@ -22,24 +22,43 @@ export default function Home() {
     } else {
       // Start playing
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
       
-      // Set language based on current selection
-      if (language === 'telugu') {
-        utterance.lang = 'te-IN';
-      } else {
-        utterance.lang = 'en-US';
-      }
+      // Split text by sentences and add pauses
+      const sentences = text.match(/[^।.\n]+[।.\n]+/g) || [text];
       
-      utterance.rate = 0.9; // Slightly slower speech
-      utterance.pitch = 1;
-      utterance.volume = 1;
+      sentences.forEach((sentence, index) => {
+        const utterance = new SpeechSynthesisUtterance(sentence.trim());
+        
+        // Set language based on current selection
+        if (language === 'telugu') {
+          utterance.lang = 'te-IN';
+        } else {
+          utterance.lang = 'en-US';
+        }
+        
+        utterance.rate = 0.7; // Slower for peaceful tone
+        utterance.pitch = 0.9; // Slightly lower pitch for calm effect
+        utterance.volume = 1;
+        
+        // Add pause between sentences
+        if (index < sentences.length - 1) {
+          utterance.onend = () => {
+            if (index === sentences.length - 1) {
+              setPlayingSlug(null);
+            }
+          };
+        } else {
+          utterance.onend = () => {
+            setPlayingSlug(null);
+          };
+        }
+        
+        // Queue utterances with delay
+        setTimeout(() => {
+          window.speechSynthesis.speak(utterance);
+        }, index * 2500); // 2.5 second pause between sentences
+      });
       
-      utterance.onend = () => {
-        setPlayingSlug(null);
-      };
-      
-      window.speechSynthesis.speak(utterance);
       setPlayingSlug(slug);
     }
   };

@@ -29,23 +29,35 @@ export default function PrayerPage() {
       setIsPlaying(false);
     } else {
       const text = language === 'telugu' ? currentPrayer.contentTe : currentPrayer.contentEn;
-      const utterance = new SpeechSynthesisUtterance(text);
       
-      if (language === 'telugu') {
-        utterance.lang = 'te-IN';
-      } else {
-        utterance.lang = 'en-US';
-      }
+      // Split text by sentences and add pauses
+      const sentences = text.match(/[^।.\n]+[।.\n]+/g) || [text];
       
-      utterance.rate = 0.9;
-      utterance.pitch = 1;
-      utterance.volume = 1;
+      sentences.forEach((sentence, index) => {
+        const utterance = new SpeechSynthesisUtterance(sentence.trim());
+        
+        if (language === 'telugu') {
+          utterance.lang = 'te-IN';
+        } else {
+          utterance.lang = 'en-US';
+        }
+        
+        utterance.rate = 0.7; // Slower for peaceful tone
+        utterance.pitch = 0.9; // Slightly lower pitch for calm effect
+        utterance.volume = 1;
+        
+        utterance.onend = () => {
+          if (index === sentences.length - 1) {
+            setIsPlaying(false);
+          }
+        };
+        
+        // Queue utterances with delay
+        setTimeout(() => {
+          window.speechSynthesis.speak(utterance);
+        }, index * 2500); // 2.5 second pause between sentences
+      });
       
-      utterance.onend = () => {
-        setIsPlaying(false);
-      };
-      
-      window.speechSynthesis.speak(utterance);
       setIsPlaying(true);
     }
   };
