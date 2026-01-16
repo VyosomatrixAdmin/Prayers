@@ -1,12 +1,24 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { prayers } from '@/data/prayers';
+
+const EXPANDED_PRAYERS = ['sign-of-cross', 'lords-prayer', 'hail-mary', 'glory-be', 'creed'];
 
 export default function Home() {
   const [language, setLanguage] = useState('telugu');
+  const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(new Set(EXPANDED_PRAYERS));
+
+  const togglePrayer = (slug: string) => {
+    const newExpanded = new Set(expandedSlugs);
+    if (newExpanded.has(slug)) {
+      newExpanded.delete(slug);
+    } else {
+      newExpanded.add(slug);
+    }
+    setExpandedSlugs(newExpanded);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50">
@@ -32,25 +44,39 @@ export default function Home() {
           {language === 'telugu' ? 'జపములు' : 'Prayers'}
         </h2>
         <div className="space-y-3 mb-16">
-          {prayers.map((prayer) => (
-            <Link
-              key={prayer.slug}
-              href={`/prayers/${prayer.slug}`}
-              className="block p-4 bg-white border border-amber-200 hover:bg-amber-50 hover:border-amber-400 rounded-lg transition-all group"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-amber-900 group-hover:text-amber-700">
-                    {language === 'telugu' ? prayer.titleTe : prayer.titleEn}
-                  </h3>
-                  <p className="text-sm text-amber-600">
-                    {language === 'telugu' ? prayer.subtitleTe : prayer.subtitleEn}
-                  </p>
-                </div>
-                <ChevronRight className="w-5 h-5 text-amber-600 group-hover:text-amber-700 transition-transform" />
+          {prayers.map((prayer) => {
+            const isExpanded = expandedSlugs.has(prayer.slug);
+            return (
+              <div
+                key={prayer.slug}
+                className="bg-white border border-amber-200 hover:border-amber-400 rounded-lg transition-all overflow-hidden"
+              >
+                <button
+                  onClick={() => togglePrayer(prayer.slug)}
+                  className="w-full text-left p-4 hover:bg-amber-50 transition-colors flex items-center justify-between"
+                >
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold text-amber-900">
+                      {language === 'telugu' ? prayer.titleTe : prayer.titleEn}
+                    </h3>
+                    <p className="text-sm text-amber-600">
+                      {language === 'telugu' ? prayer.subtitleTe : prayer.subtitleEn}
+                    </p>
+                  </div>
+                  <ChevronDown 
+                    className={`w-5 h-5 text-amber-600 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+                  />
+                </button>
+                {isExpanded && (
+                  <div className="px-4 pb-4 border-t border-amber-100 bg-gradient-to-b from-transparent to-amber-50">
+                    <p className="text-lg leading-relaxed text-amber-900 whitespace-pre-wrap mt-4">
+                      {language === 'telugu' ? prayer.contentTe : prayer.contentEn}
+                    </p>
+                  </div>
+                )}
               </div>
-            </Link>
-          ))}
+            );
+          })}
         </div>
 
         <section className="mt-16 pt-12 border-t border-amber-100">
