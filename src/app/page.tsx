@@ -1,17 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronDown } from 'lucide-react';
 import { prayers } from '@/data/prayers';
-
-const EXPANDED_PRAYERS = ['sign-of-cross', 'lords-prayer', 'hail-mary', 'glory-be', 'creed'];
-const PINNED_COUNT = 5;
-const ITEMS_PER_PAGE = 6;
 
 export default function Home() {
   const [language, setLanguage] = useState('telugu');
-  const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(new Set(EXPANDED_PRAYERS));
-  const [currentPage, setCurrentPage] = useState(1);
+  const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(new Set());
 
   const togglePrayer = (slug: string) => {
     const newExpanded = new Set(expandedSlugs);
@@ -21,22 +17,6 @@ export default function Home() {
       newExpanded.add(slug);
     }
     setExpandedSlugs(newExpanded);
-  };
-
-  // Get pinned and paginated prayers
-  const pinnedPrayers = prayers.slice(0, PINNED_COUNT);
-  const paginatedPrayers = prayers.slice(PINNED_COUNT);
-  const totalPages = Math.ceil(paginatedPrayers.length / ITEMS_PER_PAGE);
-  const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
-  const endIdx = startIdx + ITEMS_PER_PAGE;
-  const currentPagePrayers = paginatedPrayers.slice(startIdx, endIdx);
-
-  const handlePrevPage = () => {
-    setCurrentPage(Math.max(1, currentPage - 1));
-  };
-
-  const handleNextPage = () => {
-    setCurrentPage(Math.min(totalPages, currentPage + 1));
   };
 
   return (
@@ -62,10 +42,8 @@ export default function Home() {
         <h2 className="text-3xl font-light text-amber-900 mb-8 text-center">
           {language === 'telugu' ? 'జపములు' : 'Prayers'}
         </h2>
-
-        {/* Pinned Prayers - Always Expanded */}
-        <div className="space-y-3 mb-12">
-          {pinnedPrayers.map((prayer) => {
+        <div className="space-y-3 mb-16">
+          {prayers.map((prayer) => {
             const isExpanded = expandedSlugs.has(prayer.slug);
             return (
               <div
@@ -90,93 +68,20 @@ export default function Home() {
                 </button>
                 {isExpanded && (
                   <div className="px-4 pb-4 border-t border-amber-100 bg-gradient-to-b from-transparent to-amber-50">
-                    <p className="text-lg leading-relaxed text-amber-900 whitespace-pre-wrap mt-4">
+                    <p className="text-lg leading-relaxed text-amber-900 whitespace-pre-wrap mt-4 mb-4">
                       {language === 'telugu' ? prayer.contentTe : prayer.contentEn}
                     </p>
+                    <Link
+                      href={`/prayers/${prayer.slug}`}
+                      className="inline-block px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors text-sm"
+                    >
+                      {language === 'telugu' ? 'పూర్తిగా చదవండి' : 'View Full'}
+                    </Link>
                   </div>
                 )}
               </div>
             );
           })}
-        </div>
-
-        {/* Paginated Prayers Section */}
-        <div className="mb-12">
-          <h3 className="text-2xl font-light text-amber-900 mb-6 text-center border-t border-amber-200 pt-8">
-            {language === 'telugu' ? 'ఇతర జపములు' : 'Other Prayers'}
-          </h3>
-          <div className="space-y-3 mb-6">
-            {currentPagePrayers.map((prayer) => {
-              const isExpanded = expandedSlugs.has(prayer.slug);
-              return (
-                <div
-                  key={prayer.slug}
-                  className="bg-white border border-amber-200 hover:border-amber-400 rounded-lg transition-all overflow-hidden"
-                >
-                  <button
-                    onClick={() => togglePrayer(prayer.slug)}
-                    className="w-full text-left p-4 hover:bg-amber-50 transition-colors flex items-center justify-between"
-                  >
-                    <div className="flex-1">
-                      <h3 className="text-xl font-semibold text-amber-900">
-                        {language === 'telugu' ? prayer.titleTe : prayer.titleEn}
-                      </h3>
-                      <p className="text-sm text-amber-600">
-                        {language === 'telugu' ? prayer.subtitleTe : prayer.subtitleEn}
-                      </p>
-                    </div>
-                    <ChevronDown 
-                      className={`w-5 h-5 text-amber-600 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  {isExpanded && (
-                    <div className="px-4 pb-4 border-t border-amber-100 bg-gradient-to-b from-transparent to-amber-50">
-                      <p className="text-lg leading-relaxed text-amber-900 whitespace-pre-wrap mt-4">
-                        {language === 'telugu' ? prayer.contentTe : prayer.contentEn}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Pagination Controls */}
-          <div className="flex items-center justify-between mt-8 pt-6 border-t border-amber-100">
-            <button
-              onClick={handlePrevPage}
-              disabled={currentPage === 1}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors ${
-                currentPage === 1
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  : 'bg-amber-700 hover:bg-amber-800 text-white'
-              }`}
-            >
-              <ChevronLeft className="w-5 h-5" />
-              {language === 'telugu' ? 'ఇంతకు ముందు' : 'Previous'}
-            </button>
-
-            <div className="text-center">
-              <p className="text-amber-700 font-semibold">
-                {language === 'telugu' 
-                  ? `పేజీ ${currentPage} of ${totalPages}`
-                  : `Page ${currentPage} of ${totalPages}`}
-              </p>
-            </div>
-
-            <button
-              onClick={handleNextPage}
-              disabled={currentPage === totalPages}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors ${
-                currentPage === totalPages
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  : 'bg-amber-700 hover:bg-amber-800 text-white'
-              }`}
-            >
-              {language === 'telugu' ? 'తరువాత' : 'Next'}
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
         </div>
 
         <section className="mt-16 pt-12 border-t border-amber-100">
