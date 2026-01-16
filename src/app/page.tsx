@@ -99,7 +99,7 @@ export default function Home() {
                   Prayers are an excellent way to purify the human soul. They guide our minds on the path of truth and make us strong and virtuous.
                 </p>
                 <p className="text-lg leading-relaxed text-amber-900">
-                  By praying daily, we keep our soul in connection with dharma and ethics, and gain the strength to face life's difficulties with joy and peace.
+                  By praying daily, we keep our soul in connection with dharma and ethics, and gain the strength to face life&apos;s difficulties with joy and peace.
                 </p>
               </>
             )}
