@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Volume2, Square } from 'lucide-react';
 import { prayers } from '@/data/prayers';
 
 export default function PrayerPage() {
@@ -11,6 +11,7 @@ export default function PrayerPage() {
   const slug = params.slug as string;
   
   const [language, setLanguage] = useState('telugu');
+  const [isPlaying, setIsPlaying] = useState(false);
   
   const currentPrayer = prayers.find(p => p.slug === slug);
   
@@ -22,27 +23,71 @@ export default function PrayerPage() {
   const prevPrayer = currentIndex > 0 ? prayers[currentIndex - 1] : null;
   const nextPrayer = currentIndex < prayers.length - 1 ? prayers[currentIndex + 1] : null;
 
+  const handleVoiceClick = () => {
+    if (isPlaying) {
+      window.speechSynthesis.cancel();
+      setIsPlaying(false);
+    } else {
+      const text = language === 'telugu' ? currentPrayer.contentTe : currentPrayer.contentEn;
+      const utterance = new SpeechSynthesisUtterance(text);
+      
+      if (language === 'telugu') {
+        utterance.lang = 'te-IN';
+      } else {
+        utterance.lang = 'en-US';
+      }
+      
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      
+      utterance.onend = () => {
+        setIsPlaying(false);
+      };
+      
+      window.speechSynthesis.speak(utterance);
+      setIsPlaying(true);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50">
       <header className="bg-gradient-to-r from-amber-100 to-orange-100 border-b border-amber-200 py-8">
         <div className="max-w-3xl mx-auto px-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <button
               onClick={() => router.push('/')}
-              className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors"
+              className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors whitespace-nowrap"
             >
               ← {language === 'telugu' ? 'జపములు' : 'Prayers'}
             </button>
-            <div>
-              <h1 className="text-5xl font-light text-amber-900">అనుదిన జపములు</h1>
+            <div className="flex-1 text-center">
+              <h1 className="text-4xl md:text-5xl font-light text-amber-900">అనుదిన జపములు</h1>
               <p className="text-lg text-amber-700">Daily Prayers</p>
             </div>
-            <button
-              onClick={() => setLanguage(language === 'telugu' ? 'english' : 'telugu')}
-              className="px-6 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors"
-            >
-              {language === 'telugu' ? 'English' : 'Telugu'}
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={handleVoiceClick}
+                className={`p-2 rounded-lg transition-colors ${
+                  isPlaying
+                    ? 'bg-red-500 text-white hover:bg-red-600'
+                    : 'bg-amber-700 hover:bg-amber-800 text-white'
+                }`}
+                title={isPlaying ? 'Stop' : 'Play'}
+              >
+                {isPlaying ? (
+                  <Square className="w-5 h-5" />
+                ) : (
+                  <Volume2 className="w-5 h-5" />
+                )}
+              </button>
+              <button
+                onClick={() => setLanguage(language === 'telugu' ? 'english' : 'telugu')}
+                className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors whitespace-nowrap"
+              >
+                {language === 'telugu' ? 'English' : 'Telugu'}
+              </button>
+            </div>
           </div>
         </div>
       </header>

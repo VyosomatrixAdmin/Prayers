@@ -2,16 +2,47 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Volume2, Square } from 'lucide-react';
 import { prayers } from '@/data/prayers';
 
 const ALWAYS_EXPANDED = ['sign-of-cross', 'lords-prayer', 'hail-mary', 'glory-be', 'creed', 'perfect-contrition'];
 
 export default function Home() {
   const [language, setLanguage] = useState('telugu');
+  const [playingSlug, setPlayingSlug] = useState<string | null>(null);
 
   const alwaysExpandedPrayers = prayers.filter(p => ALWAYS_EXPANDED.includes(p.slug));
   const collapsiblePrayers = prayers.filter(p => !ALWAYS_EXPANDED.includes(p.slug));
+
+  const handleVoiceClick = (slug: string, text: string) => {
+    if (playingSlug === slug) {
+      // Stop playing
+      window.speechSynthesis.cancel();
+      setPlayingSlug(null);
+    } else {
+      // Start playing
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      
+      // Set language based on current selection
+      if (language === 'telugu') {
+        utterance.lang = 'te-IN';
+      } else {
+        utterance.lang = 'en-US';
+      }
+      
+      utterance.rate = 0.9; // Slightly slower speech
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      
+      utterance.onend = () => {
+        setPlayingSlug(null);
+      };
+      
+      window.speechSynthesis.speak(utterance);
+      setPlayingSlug(slug);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50">
@@ -40,23 +71,46 @@ export default function Home() {
         {/* Always Expanded Prayers */}
         <div className="space-y-3 mb-12">
           {alwaysExpandedPrayers.map((prayer) => (
-            <Link
+            <div
               key={prayer.slug}
-              href={`/prayers/${prayer.slug}`}
-              className="block bg-white border border-amber-200 hover:border-amber-400 rounded-lg transition-all overflow-hidden hover:shadow-md"
+              className="bg-white border border-amber-200 hover:border-amber-400 rounded-lg transition-all overflow-hidden"
             >
               <div className="p-4">
-                <h3 className="text-xl font-semibold text-amber-900 mb-1 group-hover:text-amber-700">
-                  {language === 'telugu' ? prayer.titleTe : prayer.titleEn}
-                </h3>
-                <p className="text-sm text-amber-600">
-                  {language === 'telugu' ? prayer.subtitleTe : prayer.subtitleEn}
-                </p>
-                <p className="text-lg leading-relaxed text-amber-900 whitespace-pre-wrap mt-4">
-                  {language === 'telugu' ? prayer.contentTe : prayer.contentEn}
-                </p>
+                <div className="flex items-start justify-between mb-2">
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold text-amber-900">
+                      {language === 'telugu' ? prayer.titleTe : prayer.titleEn}
+                    </h3>
+                    <p className="text-sm text-amber-600">
+                      {language === 'telugu' ? prayer.subtitleTe : prayer.subtitleEn}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => handleVoiceClick(prayer.slug, language === 'telugu' ? prayer.contentTe : prayer.contentEn)}
+                    className={`ml-2 p-2 rounded-lg transition-colors ${
+                      playingSlug === prayer.slug
+                        ? 'bg-red-500 text-white hover:bg-red-600'
+                        : 'bg-amber-100 text-amber-700 hover:bg-amber-200'
+                    }`}
+                    title={playingSlug === prayer.slug ? 'Stop' : 'Play'}
+                  >
+                    {playingSlug === prayer.slug ? (
+                      <Square className="w-5 h-5" />
+                    ) : (
+                      <Volume2 className="w-5 h-5" />
+                    )}
+                  </button>
+                </div>
+                <Link
+                  href={`/prayers/${prayer.slug}`}
+                  className="block p-4 -mx-4 -mb-4 hover:bg-amber-50 transition-colors"
+                >
+                  <p className="text-lg leading-relaxed text-amber-900 whitespace-pre-wrap">
+                    {language === 'telugu' ? prayer.contentTe : prayer.contentEn}
+                  </p>
+                </Link>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
 
@@ -68,23 +122,44 @@ export default function Home() {
             </h3>
             <div className="space-y-3">
               {collapsiblePrayers.map((prayer) => (
-                <Link
+                <div
                   key={prayer.slug}
-                  href={`/prayers/${prayer.slug}`}
-                  className="flex items-center justify-between p-4 bg-white border border-amber-200 hover:bg-amber-50 hover:border-amber-400 rounded-lg transition-all hover:shadow-md"
+                  className="bg-white border border-amber-200 hover:border-amber-400 rounded-lg transition-all"
                 >
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-amber-900">
-                      {language === 'telugu' ? prayer.titleTe : prayer.titleEn}
-                    </h3>
-                    <p className="text-sm text-amber-600">
-                      {language === 'telugu' ? prayer.subtitleTe : prayer.subtitleEn}
-                    </p>
+                  <Link
+                    href={`/prayers/${prayer.slug}`}
+                    className="flex items-center justify-between p-4 hover:bg-amber-50 transition-colors"
+                  >
+                    <div className="flex-1">
+                      <h3 className="text-xl font-semibold text-amber-900">
+                        {language === 'telugu' ? prayer.titleTe : prayer.titleEn}
+                      </h3>
+                      <p className="text-sm text-amber-600">
+                        {language === 'telugu' ? prayer.subtitleTe : prayer.subtitleEn}
+                      </p>
+                    </div>
+                    <ChevronDown 
+                      className="w-5 h-5 text-amber-600 rotate-[-90deg]"
+                    />
+                  </Link>
+                  <div className="px-4 pb-2 border-t border-amber-100 flex justify-end">
+                    <button
+                      onClick={() => handleVoiceClick(prayer.slug, language === 'telugu' ? prayer.contentTe : prayer.contentEn)}
+                      className={`p-2 rounded-lg transition-colors ${
+                        playingSlug === prayer.slug
+                          ? 'bg-red-500 text-white hover:bg-red-600'
+                          : 'bg-amber-100 text-amber-700 hover:bg-amber-200'
+                      }`}
+                      title={playingSlug === prayer.slug ? 'Stop' : 'Play'}
+                    >
+                      {playingSlug === prayer.slug ? (
+                        <Square className="w-5 h-5" />
+                      ) : (
+                        <Volume2 className="w-5 h-5" />
+                      )}
+                    </button>
                   </div>
-                  <ChevronDown 
-                    className="w-5 h-5 text-amber-600 rotate-[-90deg]"
-                  />
-                </Link>
+                </div>
               ))}
             </div>
           </div>
