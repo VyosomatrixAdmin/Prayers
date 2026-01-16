@@ -9,17 +9,6 @@ const ALWAYS_EXPANDED = ['sign-of-cross', 'lords-prayer', 'hail-mary', 'glory-be
 
 export default function Home() {
   const [language, setLanguage] = useState('telugu');
-  const [expandedSlugs, setExpandedSlugs] = useState<Set<string>>(new Set());
-
-  const togglePrayer = (slug: string) => {
-    const newExpanded = new Set(expandedSlugs);
-    if (newExpanded.has(slug)) {
-      newExpanded.delete(slug);
-    } else {
-      newExpanded.add(slug);
-    }
-    setExpandedSlugs(newExpanded);
-  };
 
   const alwaysExpandedPrayers = prayers.filter(p => ALWAYS_EXPANDED.includes(p.slug));
   const collapsiblePrayers = prayers.filter(p => !ALWAYS_EXPANDED.includes(p.slug));
@@ -51,28 +40,23 @@ export default function Home() {
         {/* Always Expanded Prayers */}
         <div className="space-y-3 mb-12">
           {alwaysExpandedPrayers.map((prayer) => (
-            <div
+            <Link
               key={prayer.slug}
-              className="bg-white border border-amber-200 rounded-lg transition-all overflow-hidden"
+              href={`/prayers/${prayer.slug}`}
+              className="block bg-white border border-amber-200 hover:border-amber-400 rounded-lg transition-all overflow-hidden hover:shadow-md"
             >
               <div className="p-4">
-                <h3 className="text-xl font-semibold text-amber-900 mb-1">
+                <h3 className="text-xl font-semibold text-amber-900 mb-1 group-hover:text-amber-700">
                   {language === 'telugu' ? prayer.titleTe : prayer.titleEn}
                 </h3>
-                <p className="text-sm text-amber-600 mb-4">
+                <p className="text-sm text-amber-600">
                   {language === 'telugu' ? prayer.subtitleTe : prayer.subtitleEn}
                 </p>
-                <p className="text-lg leading-relaxed text-amber-900 whitespace-pre-wrap mb-4">
+                <p className="text-lg leading-relaxed text-amber-900 whitespace-pre-wrap mt-4">
                   {language === 'telugu' ? prayer.contentTe : prayer.contentEn}
                 </p>
-                <Link
-                  href={`/prayers/${prayer.slug}`}
-                  className="inline-block px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors text-sm"
-                >
-                  {language === 'telugu' ? 'పూర్తిగా చదవండి' : 'View Full'}
-                </Link>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -83,45 +67,25 @@ export default function Home() {
               {language === 'telugu' ? 'ఇతర జపములు' : 'Other Prayers'}
             </h3>
             <div className="space-y-3">
-              {collapsiblePrayers.map((prayer) => {
-                const isExpanded = expandedSlugs.has(prayer.slug);
-                return (
-                  <div
-                    key={prayer.slug}
-                    className="bg-white border border-amber-200 hover:border-amber-400 rounded-lg transition-all overflow-hidden"
-                  >
-                    <button
-                      onClick={() => togglePrayer(prayer.slug)}
-                      className="w-full text-left p-4 hover:bg-amber-50 transition-colors flex items-center justify-between"
-                    >
-                      <div className="flex-1">
-                        <h3 className="text-xl font-semibold text-amber-900">
-                          {language === 'telugu' ? prayer.titleTe : prayer.titleEn}
-                        </h3>
-                        <p className="text-sm text-amber-600">
-                          {language === 'telugu' ? prayer.subtitleTe : prayer.subtitleEn}
-                        </p>
-                      </div>
-                      <ChevronDown 
-                        className={`w-5 h-5 text-amber-600 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
-                      />
-                    </button>
-                    {isExpanded && (
-                      <div className="px-4 pb-4 border-t border-amber-100 bg-gradient-to-b from-transparent to-amber-50">
-                        <p className="text-lg leading-relaxed text-amber-900 whitespace-pre-wrap mt-4 mb-4">
-                          {language === 'telugu' ? prayer.contentTe : prayer.contentEn}
-                        </p>
-                        <Link
-                          href={`/prayers/${prayer.slug}`}
-                          className="inline-block px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors text-sm"
-                        >
-                          {language === 'telugu' ? 'పూర్తిగా చదవండి' : 'View Full'}
-                        </Link>
-                      </div>
-                    )}
+              {collapsiblePrayers.map((prayer) => (
+                <Link
+                  key={prayer.slug}
+                  href={`/prayers/${prayer.slug}`}
+                  className="flex items-center justify-between p-4 bg-white border border-amber-200 hover:bg-amber-50 hover:border-amber-400 rounded-lg transition-all hover:shadow-md"
+                >
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold text-amber-900">
+                      {language === 'telugu' ? prayer.titleTe : prayer.titleEn}
+                    </h3>
+                    <p className="text-sm text-amber-600">
+                      {language === 'telugu' ? prayer.subtitleTe : prayer.subtitleEn}
+                    </p>
                   </div>
-                );
-              })}
+                  <ChevronDown 
+                    className="w-5 h-5 text-amber-600 rotate-[-90deg]"
+                  />
+                </Link>
+              ))}
             </div>
           </div>
         )}
