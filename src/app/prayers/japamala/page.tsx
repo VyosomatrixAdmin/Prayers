@@ -397,50 +397,6 @@ function JapamalContent() {
           </ul>
         </section>
 
-        {/* Prayer to Mary */}
-        <section className="mb-12 rounded-lg p-8">
-          <h2 className="text-2xl font-semibold text-amber-900 mb-6 text-center">
-            {language === 'telugu' ? 'కృపారసముగలమాతా' : 'Prayer to the Mother of Grace'}
-          </h2>
-          <div className="max-w-2xl mx-auto space-y-4 text-amber-900">
-            {language === 'telugu' ? (
-              <>
-                <p className="font-semibold text-center">కృపారసముగల మాతయై యుండెడు రాజీ!</p>
-                <div className="space-y-3 text-sm leading-relaxed">
-                  <div>
-                    <p className="font-semibold mb-2">వందనము</p>
-                    <p>మా జీవమా, మా మధురమా, మా శరణమా! వందనము.</p>
-                    <p className="mt-2">పరదేశులమై యుండెడు మేము ఏవ యొక్క బిడ్డలము మిమ్ము జూచి మొరపెట్టుచున్నాము.</p>
-                    <p className="mt-2">ఈ కన్నీటి కనుమయందు ప్రలాపించి యేడ్చెడు మిమ్ము జూచి నిట్టూర్పు విడుచుచున్నాము. అందువలన మా కొరకు మనవి చేసెడు తల్లీ!</p>
-                  </div>
-                  <div className="pl-4 py-2">
-                    <p>• మీ దయారసముగల కన్నులను మా మీద త్రిప్పనవధరించండి</p>
-                    <p className="mt-2">ఇది గాక ఈ పరదేశము గడిచిన తరువాత ఆశీర్వదింపబడిన మీ గర్భవలమగు జేసునాధుని ప్రత్యక్షమైన దర్శనమును మాకియ్య నవధరించండి.</p>
-                  </div>
-                  <p className="text-center font-semibold mt-4">కృపగల తల్లి! దయారసము గలిగిన తల్లీ! - ఓ మధురమైన కన్య మరియమ్మా!</p>
-                </div>
-              </>
-            ) : (
-              <>
-                <p className="font-semibold text-center">O Mother Full of Grace, Queen of Mercy!</p>
-                <div className="space-y-3 text-sm leading-relaxed">
-                  <div>
-                    <p className="font-semibold mb-2">Salutation</p>
-                    <p>Our life, our sweetness, our refuge—we salute you.</p>
-                    <p className="mt-2">We, who are exiles in this foreign land, look to you with hope and longing.</p>
-                    <p className="mt-2">In this valley of tears, we cry out to you with sighs of sorrow. Therefore, dear Mother, pray for us!</p>
-                  </div>
-                  <div className="pl-4 py-2">
-                    <p>• Turn your merciful eyes upon us</p>
-                    <p className="mt-2">And after this exile is over, show us the blessed fruit of your womb, Jesus, in His glorious presence.</p>
-                  </div>
-                  <p className="text-center font-semibold mt-4">O Merciful Mother! O Mother of Compassion! O Sweet Virgin Mary!</p>
-                </div>
-              </>
-            )}
-          </div>
-        </section>
-
         {/* Mother of God Prayer */}
         <section className="mb-12 rounded-lg p-8">
           <h2 className="text-2xl font-semibold text-amber-900 mb-6 text-center">
@@ -461,61 +417,269 @@ function JapamalContent() {
                   <p className="mt-2">మహా పరిశుద్ధ ఏక త్రిత్వ సర్వేశ్వరా, మా మీద దయగా నుండండి స్వామి</p>
                 </div>
 
-                <div className="border-t border-amber-300 pt-4 mt-4">
-                  <p className="font-semibold mb-3">పరిశుద్ధ మరియమ్మ, మాకొరకు వేడుకొనండి</p>
-                  <div className="space-y-1 text-sm">
-                    <p>సర్వేశ్వరుని యొక్క మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>కన్యకల యొక్క పరిశుద్ధ కన్యకా, మాకొరకు వేడుకొనండి</p>
-                    <p>క్రీస్తుని యొక్క మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>నీరిక్షించువారి ఆశయమగు మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>దేవ వరప్రసాదము యొక్క మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>పరిశుద్ధ మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>మహా విరక్తిగా నుండెడు మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>నిర్మలమైన మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>కన్యత్వము చెడని మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>స్నేహమునకు తగిన మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>స్తుతికి పాత్రమైన మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>మంచి ఆలోచన యొక్క మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>సృష్టికర్త యొక్క మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>రక్షకుని మాతా, మాకొరకు వేడుకొనండి</p>
-                    <p>కారుణ్య మాత, మాకొరకు వేడుకొనండి</p>
-                    <p>మహా వివేకము గల కన్యకా, మాకొరకు వేడుకొనండి</p>
-                    <p>పూజ్యమైన కన్యకా, మాకొరకు వేడుకొనండి</p>
-                    <p>స్తుతింపబడ యోగ్యమైన కన్యకా, మాకొరకు వేడుకొనండి</p>
-                    <p>శక్తి గల కన్యకా, మాకొరకు వేడుకొనండి</p>
-                    <p>దయ గల కన్యకా, మాకొరకు వేడుకొనండి</p>
-                    <p>విశ్వాసము గల కన్యకా, మాకొరకు వేడుకొనండి</p>
-                    <p>ధర్మము యొక్క అద్దమా, మాకొరకు వేడుకొనండి</p>
-                    <p>జ్ఞానము యొక్క ఆలయమా, మాకొరకు వేడుకొనండి</p>
-                    <p>మా సంతోషము యొక్క కారణమా, మాకొరకు వేడుకొనండి</p>
-                    <p>జ్ఞాన పాత్రమా, మాకొరకు వేడుకొనండి</p>
-                    <p>మహిమకు తగిన పాత్రమా, మాకొరకు వేడుకొనండి</p>
-                    <p>అత్యంత భక్తి యొక్క పాత్రమా, మాకొరకు వేడుకొనండి</p>
-                    <p>దేవ రహస్యము గల రోజా పుష్పమా, మాకొరకు వేడుకొనండి</p>
-                    <p>దావీదుని గోపురమా, మాకొరకు వేడుకొనండి</p>
-                    <p>దంతమయమైన గోపురమా, మాకొరకు వేడుకొనండి</p>
-                    <p>స్వర్ణమయమైన ఆలయమా, మాకొరకు వేడుకొనండి</p>
-                    <p>వాగ్దత్తము యొక్క మందసమా, మాకొరకు వేడుకొనండి</p>
-                    <p>మోక్షము యొక్క వాకిలీ, మాకొరకు వేడుకొనండి</p>
-                    <p>ఉదయకాల నక్షత్రమా, మాకొరకు వేడుకొనండి</p>
-                    <p>వ్యాధి గ్రస్తులకు ఆరోగ్యమా, మాకొరకు వేడుకొనండి</p>
-                    <p>పాపాత్ములకు శరణమా, మాకొరకు వేడుకొనండి</p>
-                    <p>వలస ప్రజల ఓదార్పా, మాకొరకు వేడుకొనండి</p>
-                    <p>కష్టపడెడు వారలకు అదరువా, మాకొరకు వేడుకొనండి</p>
-                    <p>క్రీస్తువల సహాయమా, మాకొరకు వేడుకొనండి</p>
-                    <p>సన్మనస్కుల యొక్క రాజ్జీ, మాకొరకు వేడుకొనండి</p>
-                    <p>పితరుల యొక్క రాజీ, మాకొరకు వేడుకొనండి</p>
-                    <p>దీర్ఘదర్శుల యొక్క రాజీ, మాకొరకు వేడుకొనండి</p>
-                    <p>అపోస్తులుల యొక్క రాజీ, మాకొరకు వేడుకొనండి</p>
-                    <p>వేదసా•ల యొక్క రాజ్జీ, మాకొరకు వేడుకొనండి</p>
-                    <p>స్తుతియుల యొక్క రాజీ, మాకొరకు వేడుకొనండి</p>
-                    <p>కన్యస్త్రీల యొక్క రాజీ, మాకొరకు వేడుకొనండి</p>
-                    <p>సకల పునీతుల యొక్క రాజీ, మాకొరకు వేడుకొనండి</p>
-                    <p>జన్మపాపము లేక ఉద్భవించిన రాజీ, మాకొరకు వేడుకొనండి</p>
-                    <p>మోక్షమునకు గోనిపోబడిన రాజ్జీ, మాకొరకు వేడుకొనండి</p>
-                    <p>పరిశుద్ధ జపమాల రాజీ, మాకొరకు వేడుకొనండి</p>
-                    <p>కుటుంబము యొక్క రాజీ, మాకొరకు వేడుకొనండి</p>
-                    <p>సమాధానము యొక్క రాజీ, మాకొరకు వేడుకొనండి</p>
+                <div className="border-t border-amber-300 pt-6 mt-6">
+                  <p className="font-semibold mb-6 text-lg text-center">పరిశుద్ధ మరియమ్మ, మాకొరకు వేడుకొనండి</p>
+                  <div className="space-y-3 text-base leading-relaxed">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">సర్వేశ్వరుని యొక్క మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">కన్యకల యొక్క పరిశుద్ధ కన్యకా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">క్రీస్తుని యొక్క మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">నీరిక్షించువారి ఆశయమగు మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">దేవ వరప్రసాదము యొక్క మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">పరిశుద్ధ మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">మహా విరక్తిగా నుండెడు మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">నిర్మలమైన మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">కన్యత్వము చెడని మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">స్నేహమునకు తగిన మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">స్తుతికి పాత్రమైన మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">మంచి ఆలోచన యొక్క మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">సృష్టికర్త యొక్క మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">రక్షకుని మాతా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">కారుణ్య మాత</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">మహా వివేకము గల కన్యకా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">పూజ్యమైన కన్యకా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">స్తుతింపబడ యోగ్యమైన కన్యకా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">శక్తి గల కన్యకా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">దయ గల కన్యకా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">విశ్వాసము గల కన్యకా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">ధర్మము యొక్క అద్దమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">జ్ఞానము యొక్క ఆలయమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">మా సంతోషము యొక్క కారణమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">జ్ఞాన పాత్రమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">మహిమకు తగిన పాత్రమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">అత్యంత భక్తి యొక్క పాత్రమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">దేవ రహస్యము గల రోజా పుష్పమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">దావీదుని గోపురమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">దంతమయమైన గోపురమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">స్వర్ణమయమైన ఆలయమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">వాగ్దత్తము యొక్క మందసమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">మోక్షము యొక్క వాకిలీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">ఉదయకాల నక్షత్రమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">వ్యాధి గ్రస్తులకు ఆరోగ్యమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">పాపాత్ములకు శరణమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">వలస ప్రజల ఓదార్పా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">కష్టపడెడు వారలకు అదరువా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">క్రీస్తువల సహాయమా</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">సన్మనస్కుల యొక్క రాజ్జీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">పితరుల యొక్క రాజీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">దీర్ఘదర్శుల యొక్క రాజీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">అపోస్తులుల యొక్క రాజీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">వేదసా•ల యొక్క రాజ్జీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">స్తుతియుల యొక్క రాజీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">కన్యస్త్రీల యొక్క రాజీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">సకల పునీతుల యొక్క రాజీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">జన్మపాపము లేక ఉద్భవించిన రాజీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">మోక్షమునకు గోనిపోబడిన రాజ్జీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">పరిశుద్ధ జపమాల రాజీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">కుటుంబము యొక్క రాజీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex-shrink-0">సమాధానము యొక్క రాజీ</span>
+                      <span className="flex-grow border-b border-amber-300 mx-2"></span>
+                      <span className="flex-shrink-0">మాకొరకు వేడుకొనండి</span>
+                    </div>
                   </div>
                 </div>
 
