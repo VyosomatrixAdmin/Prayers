@@ -31,7 +31,7 @@ export default function PrayerPage() {
               onClick={() => router.push('/')}
               className="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors whitespace-nowrap"
             >
-              ← {language === 'telugu' ? 'జపములు' : 'Prayers'}
+              ← Prayers
             </button>
             <div className="flex-1 text-center">
               <h1 className="text-4xl md:text-5xl font-light text-amber-900">అనుదిన జపములు</h1>
@@ -67,7 +67,7 @@ export default function PrayerPage() {
               className="flex items-center gap-2 px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
-              {language === 'telugu' ? 'ఇంతకు ముందు' : 'Previous'}
+              Previous
             </button>
           ) : (
             <div />
@@ -82,7 +82,7 @@ export default function PrayerPage() {
               onClick={() => router.push(`/prayers/${nextPrayer.slug}`)}
               className="flex items-center gap-2 px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors"
             >
-              {language === 'telugu' ? 'తరువాత' : 'Next'}
+              Next
               <ChevronRight className="w-5 h-5" />
             </button>
           ) : (

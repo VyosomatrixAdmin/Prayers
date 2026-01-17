@@ -58,7 +58,7 @@ export default function JapamalPage() {
           <div className="flex items-center justify-between mb-6">
             <Link href="/" className="text-amber-700 hover:text-amber-900 font-semibold flex items-center gap-2">
               <ChevronLeft size={20} />
-              {language === 'telugu' ? 'తిరిగి వెళ్ళు' : 'Back'}
+              Back
             </Link>
             <button
               onClick={() => setLanguage(language === 'telugu' ? 'english' : 'telugu')}
@@ -410,7 +410,7 @@ export default function JapamalPage() {
         <div className="flex justify-between items-center pt-8 border-t border-amber-200">
           <Link href="/" className="flex items-center gap-2 px-6 py-3 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg font-semibold transition-colors">
             <ChevronLeft size={20} />
-            {language === 'telugu' ? 'తిరిగి వెళ్ళు' : 'Back Home'}
+            Back Home
           </Link>
         </div>
       </main>
