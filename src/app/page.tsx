@@ -157,25 +157,6 @@ export default function Home() {
                   </Link>
                 </div>
               ))}
-              {/* Prayer to Mother of Grace */}
-              <div className="bg-white border border-amber-200 hover:border-amber-400 rounded-lg transition-all">
-                <Link
-                  href={`/prayers/mother-of-grace`}
-                  className="block p-4 hover:bg-amber-50 transition-colors"
-                >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-xl font-semibold text-amber-900">
-                        {language === 'telugu' ? 'కృపారసముగలమాతా' : 'Prayer to the Mother of Grace'}
-                      </h3>
-                      <p className="text-sm text-amber-600">
-                        {language === 'telugu' ? 'కృపారసముగల మాతయై యుండెడు రాజీ!' : 'O Queen of Mercy'}
-                      </p>
-                    </div>
-                    <ChevronDown className="w-5 h-5 text-amber-700 flex-shrink-0 ml-2" />
-                  </div>
-                </Link>
-              </div>
             </div>
           </div>
         )}
