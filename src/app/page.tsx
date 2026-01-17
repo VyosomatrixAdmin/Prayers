@@ -32,7 +32,9 @@ export default function Home() {
   const [language, setLanguage] = useState('telugu');
 
   const alwaysExpandedPrayers = prayers.filter(p => ALWAYS_EXPANDED.includes(p.slug));
-  const collapsiblePrayers = prayers.filter(p => !ALWAYS_EXPANDED.includes(p.slug));
+  const collapsiblePrayers = prayers
+    .filter(p => !ALWAYS_EXPANDED.includes(p.slug))
+    .sort((a, b) => a.id - b.id);
 
   const todayMystery = useMemo(() => {
     const today = new Date();
