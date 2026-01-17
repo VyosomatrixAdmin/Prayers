@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect, Suspense, useCallback, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { ChevronLeft, Play, Square } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play, Square } from 'lucide-react';
+import { prayers } from '@/data/prayers';
 
 function JapamalContent() {
   const searchParams = useSearchParams();
@@ -706,10 +707,41 @@ function JapamalContent() {
 
         {/* Navigation */}
         <div className="flex justify-between items-center pt-8 border-t border-amber-200">
-          <Link href="/" className="flex items-center gap-2 px-6 py-3 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg font-semibold transition-colors">
-            <ChevronLeft size={20} />
-            Back Home
-          </Link>
+          {(() => {
+            const japamalIndex = prayers.findIndex(p => p.slug === 'japamala');
+            const prevPrayer = japamalIndex > 0 ? prayers[japamalIndex - 1] : null;
+            const nextPrayer = japamalIndex < prayers.length - 1 ? prayers[japamalIndex + 1] : null;
+            
+            return (
+              <>
+                {prevPrayer ? (
+                  <Link
+                    href={`/prayers/${prevPrayer.slug}`}
+                    className="flex items-center gap-2 px-6 py-3 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg font-semibold transition-colors"
+                  >
+                    <ChevronLeft size={20} />
+                    Previous
+                  </Link>
+                ) : (
+                  <div />
+                )}
+                <span className="text-amber-700 font-semibold">
+                  {japamalIndex + 1} / {prayers.length}
+                </span>
+                {nextPrayer ? (
+                  <Link
+                    href={`/prayers/${nextPrayer.slug}`}
+                    className="flex items-center gap-2 px-6 py-3 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg font-semibold transition-colors"
+                  >
+                    Next
+                    <ChevronRight size={20} />
+                  </Link>
+                ) : (
+                  <div />
+                )}
+              </>
+            );
+          })()}
         </div>
       </main>
 
