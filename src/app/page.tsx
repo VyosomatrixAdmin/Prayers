@@ -45,9 +45,27 @@ export default function Home() {
       <header className="bg-gradient-to-r from-amber-100 to-orange-100 border-b border-amber-200 py-8">
         <div className="max-w-4xl mx-auto px-6">
           <div className="flex items-center justify-between">
-            <div className="flex-1">
-              <h1 className="text-5xl font-light text-amber-900">అనుదిన జపములు</h1>
-              <p className="text-lg text-amber-700">Daily Prayers</p>
+            <div className="flex items-center gap-4 flex-1">
+              <div className="w-16 h-16 flex-shrink-0">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+                  <circle cx="100" cy="100" r="95" fill="#FEF3C7" stroke="#B45309" strokeWidth="2"/>
+                  <circle cx="100" cy="100" r="85" fill="none" stroke="#D97706" strokeWidth="1" opacity="0.5"/>
+                  <circle cx="100" cy="60" r="8" fill="#B45309"/>
+                  <circle cx="100" cy="60" r="5" fill="#FCD34D"/>
+                  <circle cx="70" cy="100" r="8" fill="#B45309"/>
+                  <circle cx="70" cy="100" r="5" fill="#FCD34D"/>
+                  <circle cx="130" cy="100" r="8" fill="#B45309"/>
+                  <circle cx="130" cy="100" r="5" fill="#FCD34D"/>
+                  <circle cx="100" cy="140" r="8" fill="#B45309"/>
+                  <circle cx="100" cy="140" r="5" fill="#FCD34D"/>
+                  <line x1="100" y1="68" x2="100" y2="132" stroke="#B45309" strokeWidth="2"/>
+                  <line x1="78" y1="100" x2="122" y2="100" stroke="#B45309" strokeWidth="2"/>
+                </svg>
+              </div>
+              <div>
+                <h1 className="text-5xl font-light text-amber-900">అనుదిన జపములు</h1>
+                <p className="text-lg text-amber-700">Daily Prayers</p>
+              </div>
             </div>
             <button
               onClick={() => setLanguage(language === 'telugu' ? 'english' : 'telugu')}
@@ -83,6 +101,51 @@ export default function Home() {
       </div>
 
       <main className="max-w-4xl mx-auto px-6 py-12">
+        {/* Featured Prayer Images */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          {/* Our Lady of Good Health */}
+          <div className="bg-white rounded-lg shadow-lg overflow-hidden border-2 border-amber-200 hover:shadow-xl transition-shadow">
+            <div className="bg-gradient-to-b from-purple-400 to-pink-400 aspect-video flex items-center justify-center">
+              <div className="text-center text-white">
+                <div className="text-6xl mb-2">🙏</div>
+                <p className="text-lg font-semibold">Our Lady of Good Health</p>
+                <p className="text-sm opacity-90">Velankkanni Matha</p>
+              </div>
+            </div>
+            <div className="p-4 text-center">
+              <p className="text-amber-900 font-semibold">
+                {language === 'telugu' ? 'నిరామయ మాతా' : 'Mother of Health'}
+              </p>
+              <p className="text-amber-700 text-sm mt-2">
+                {language === 'telugu' 
+                  ? 'నిరోగీ జీవనానికై ఆరాధన చేయండి' 
+                  : 'Pray for good health and wellness'}
+              </p>
+            </div>
+          </div>
+
+          {/* Holy Family */}
+          <div className="bg-white rounded-lg shadow-lg overflow-hidden border-2 border-amber-200 hover:shadow-xl transition-shadow">
+            <div className="bg-gradient-to-b from-blue-300 to-amber-200 aspect-video flex items-center justify-center">
+              <div className="text-center text-amber-900">
+                <div className="text-6xl mb-2">👨‍👩‍👧</div>
+                <p className="text-lg font-semibold">Holy Family</p>
+                <p className="text-sm opacity-90">Mary, Joseph & Jesus</p>
+              </div>
+            </div>
+            <div className="p-4 text-center">
+              <p className="text-amber-900 font-semibold">
+                {language === 'telugu' ? 'పవిత్ర కుటుంబం' : 'Sacred Family'}
+              </p>
+              <p className="text-amber-700 text-sm mt-2">
+                {language === 'telugu' 
+                  ? 'కుటుంబ సమృద్ధికై ప్రార్థనలు' 
+                  : 'Prayers for family harmony'}
+              </p>
+            </div>
+          </div>
+        </div>
+
         <h2 className="text-3xl font-light text-amber-900 mb-8 text-center">
           {language === 'telugu' ? 'జపములు' : 'Prayers'}
         </h2>
