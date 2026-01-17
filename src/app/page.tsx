@@ -72,11 +72,11 @@ export default function Home() {
               </h2>
             </div>
             <Link
-              href="/prayers/japamala"
+              href={`/prayers/japamala?day=${new Date().getDay()}`}
               className="flex items-center gap-2 px-6 py-3 bg-white text-purple-600 rounded-lg font-semibold hover:bg-gray-100 transition-colors whitespace-nowrap"
             >
               <Play size={20} fill="currentColor" />
-              {language === 'telugu' ? 'ఆల్టరు' : 'Listen'}
+              Listen
             </Link>
           </div>
         </div>

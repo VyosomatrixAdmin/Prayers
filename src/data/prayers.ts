@@ -2,7 +2,7 @@ export const prayers = [
   {
     id: 0,
     slug: 'sign-of-cross',
-    titleTe: "సీప్లీవ గురుతు",
+    titleTe: "స్లీవ గురుతు",
     titleEn: "Sign of the Cross",
     subtitleTe: "Sign of the Cross",
     subtitleEn: "Sign of the Cross",
