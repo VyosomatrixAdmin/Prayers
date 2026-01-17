@@ -101,51 +101,6 @@ export default function Home() {
       </div>
 
       <main className="max-w-4xl mx-auto px-6 py-12">
-        {/* Featured Prayer Images */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          {/* Our Lady of Good Health */}
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden border-2 border-amber-200 hover:shadow-xl transition-shadow">
-            <div className="bg-gradient-to-b from-purple-400 to-pink-400 aspect-video flex items-center justify-center">
-              <div className="text-center text-white">
-                <div className="text-6xl mb-2">🙏</div>
-                <p className="text-lg font-semibold">Our Lady of Good Health</p>
-                <p className="text-sm opacity-90">Velankkanni Matha</p>
-              </div>
-            </div>
-            <div className="p-4 text-center">
-              <p className="text-amber-900 font-semibold">
-                {language === 'telugu' ? 'నిరామయ మాతా' : 'Mother of Health'}
-              </p>
-              <p className="text-amber-700 text-sm mt-2">
-                {language === 'telugu' 
-                  ? 'నిరోగీ జీవనానికై ఆరాధన చేయండి' 
-                  : 'Pray for good health and wellness'}
-              </p>
-            </div>
-          </div>
-
-          {/* Holy Family */}
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden border-2 border-amber-200 hover:shadow-xl transition-shadow">
-            <div className="bg-gradient-to-b from-blue-300 to-amber-200 aspect-video flex items-center justify-center">
-              <div className="text-center text-amber-900">
-                <div className="text-6xl mb-2">👨‍👩‍👧</div>
-                <p className="text-lg font-semibold">Holy Family</p>
-                <p className="text-sm opacity-90">Mary, Joseph & Jesus</p>
-              </div>
-            </div>
-            <div className="p-4 text-center">
-              <p className="text-amber-900 font-semibold">
-                {language === 'telugu' ? 'పవిత్ర కుటుంబం' : 'Sacred Family'}
-              </p>
-              <p className="text-amber-700 text-sm mt-2">
-                {language === 'telugu' 
-                  ? 'కుటుంబ సమృద్ధికై ప్రార్థనలు' 
-                  : 'Prayers for family harmony'}
-              </p>
-            </div>
-          </div>
-        </div>
-
         <h2 className="text-3xl font-light text-amber-900 mb-8 text-center">
           {language === 'telugu' ? 'జపములు' : 'Prayers'}
         </h2>
