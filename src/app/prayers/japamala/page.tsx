@@ -1,40 +1,54 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ChevronLeft } from 'lucide-react';
-import { Play, Pause } from 'lucide-react';
+import { ChevronLeft, Play, Square } from 'lucide-react';
 
 export default function JapamalPage() {
   const [language, setLanguage] = useState('telugu');
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentAudio, setCurrentAudio] = useState<string | null>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const [currentPlayingAudio, setCurrentPlayingAudio] = useState<string | null>(null);
+  const audioRefs = useRef<{ [key: string]: HTMLAudioElement }>({});
 
   const audioFiles = {
-    joyful: '/rosary-monday.mp3',
-    sorrowful: '/rosary-tuesday.mp3',
-    glorious: '/rosary-wednesday.mp3',
-    luminous: '/rosary-thursday.mp3',
+    joyful: '/audio/rosary-monday.mp3',
+    sorrowful: '/audio/rosary-friday.mp3',
+    glorious: '/audio/rosary-wednesday.mp3',
+    luminous: '/audio/rosary-thursday.mp3',
   };
 
-  const playAudio = (audioPath: string) => {
-    if (audioRef.current) {
-      if (currentAudio === audioPath && isPlaying) {
-        audioRef.current.pause();
-        setIsPlaying(false);
-      } else {
-        audioRef.current.src = audioPath;
-        audioRef.current.play();
-        setIsPlaying(true);
-        setCurrentAudio(audioPath);
+  // Stop all audio and play the selected one
+  const handleAudioPlay = (audioKey: string) => {
+    // Stop all other audio files
+    Object.keys(audioRefs.current).forEach((key) => {
+      if (key !== audioKey && audioRefs.current[key]) {
+        audioRefs.current[key].pause();
+        audioRefs.current[key].currentTime = 0;
       }
+    });
+
+    // Play the selected audio
+    if (audioRefs.current[audioKey]) {
+      audioRefs.current[audioKey].play().catch(() => {
+        console.error(`Failed to play audio: ${audioKey}`);
+      });
+      setCurrentPlayingAudio(audioKey);
     }
   };
 
-  const handleAudioEnd = () => {
-    setIsPlaying(false);
-    setCurrentAudio(null);
+  // Stop the selected audio
+  const handleAudioStop = (audioKey: string) => {
+    if (audioRefs.current[audioKey]) {
+      audioRefs.current[audioKey].pause();
+      audioRefs.current[audioKey].currentTime = 0;
+      setCurrentPlayingAudio(null);
+    }
+  };
+
+  // Handle audio end event
+  const handleAudioEnded = (audioKey: string) => {
+    if (currentPlayingAudio === audioKey) {
+      setCurrentPlayingAudio(null);
+    }
   };
 
   return (
@@ -91,35 +105,51 @@ export default function JapamalPage() {
 
         {/* Joyful Mysteries */}
         <section className="mb-8 rounded-lg p-8">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-2xl font-semibold text-rose-900">
-                {language === 'telugu' ? '1. సంతోష దేవరహస్యములు' : '1. Joyful Mysteries'}
-              </h2>
-              <p className="text-sm text-rose-700 mt-1">
-                {language === 'telugu' ? '(సోమవారం - జపమాల వినండి)' : '(Monday - Listen to Rosary)'}
-              </p>
+          <div className="mb-6">
+            <h2 className="text-2xl font-semibold text-rose-900 mb-2">
+              {language === 'telugu' ? '1. సంతోష దేవరహస్యములు' : '1. Joyful Mysteries'}
+            </h2>
+            <p className="text-sm text-rose-700 mb-4">
+              {language === 'telugu' ? '(సోమ, శనివారములందును, ఆగమనకాలములోని ఆదివారములందును చెప్పబడును)' : '(Monday, Saturday, and Advent Sundays)'}
+            </p>
+            <div className="bg-rose-50 border border-rose-200 rounded-lg p-4 mb-4">
+              <div className="flex gap-3 items-center">
+                <audio
+                  ref={(el) => {
+                    if (el) audioRefs.current['joyful'] = el;
+                  }}
+                  onEnded={() => handleAudioEnded('joyful')}
+                  onPlay={() => setCurrentPlayingAudio('joyful')}
+                  onPause={() => setCurrentPlayingAudio(null)}
+                  controls
+                  className="flex-1"
+                  controlsList="nodownload"
+                >
+                  <source src={audioFiles.joyful} type="audio/mpeg" />
+                </audio>
+                <button
+                  onClick={() => currentPlayingAudio === 'joyful' ? handleAudioStop('joyful') : handleAudioPlay('joyful')}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors whitespace-nowrap ${
+                    currentPlayingAudio === 'joyful'
+                      ? 'bg-red-600 hover:bg-red-700 text-white'
+                      : 'bg-rose-700 hover:bg-rose-800 text-white'
+                  }`}
+                >
+                  {currentPlayingAudio === 'joyful' ? (
+                    <>
+                      <Square size={18} fill="currentColor" />
+                      Stop
+                    </>
+                  ) : (
+                    <>
+                      <Play size={18} />
+                      Play
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
-            <button
-              onClick={() => playAudio(audioFiles.joyful)}
-              className="flex items-center gap-2 px-4 py-2 bg-rose-700 hover:bg-rose-800 text-white rounded-lg font-semibold transition-colors"
-            >
-              {currentAudio === audioFiles.joyful && isPlaying ? (
-                <>
-                  <Pause size={20} />
-                  {language === 'telugu' ? 'పాజ్' : 'Pause'}
-                </>
-              ) : (
-                <>
-                  <Play size={20} />
-                  {language === 'telugu' ? 'ప్లే' : 'Play'}
-                </>
-              )}
-            </button>
           </div>
-          <p className="text-sm text-rose-700 mb-6">
-            {language === 'telugu' ? '(సోమ, శనివారములందును, ఆగమనకాలములోని ఆదివారములందును చెప్పబడును)' : '(Monday, Saturday, and Advent Sundays)'}
-          </p>
           <ul className="space-y-4 text-amber-900">
             {[
               { te: 'గాబ్రియేలు సన్మనస్కుడు దేవమాతకు మంగళవార్త చెప్పుటను గురించి ధ్యానించుదుము గాక!', en: 'The Annunciation - Meditate on Gabriel announcing to Mary' },
@@ -138,35 +168,51 @@ export default function JapamalPage() {
 
         {/* Sorrowful Mysteries */}
         <section className="mb-8 rounded-lg p-8">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-2xl font-semibold text-purple-900">
-                {language === 'telugu' ? '2. దుఃఖ దేవరహస్యములు' : '2. Sorrowful Mysteries'}
-              </h2>
-              <p className="text-sm text-purple-700 mt-1">
-                {language === 'telugu' ? '(మంగళవారం - జపమాల వినండి)' : '(Tuesday - Listen to Rosary)'}
-              </p>
+          <div className="mb-6">
+            <h2 className="text-2xl font-semibold text-purple-900 mb-2">
+              {language === 'telugu' ? '2. దుఃఖ దేవరహస్యములు' : '2. Sorrowful Mysteries'}
+            </h2>
+            <p className="text-sm text-purple-700 mb-4">
+              {language === 'telugu' ? '(మంగళ, శుక్ర వారములందును, తపస్సు కాలములోని ఆదివారములందును చెప్పబడును)' : '(Tuesday, Friday, and Lenten Sundays)'}
+            </p>
+            <div className="bg-purple-50 border border-purple-200 rounded-lg p-4 mb-4">
+              <div className="flex gap-3 items-center">
+                <audio
+                  ref={(el) => {
+                    if (el) audioRefs.current['sorrowful'] = el;
+                  }}
+                  onEnded={() => handleAudioEnded('sorrowful')}
+                  onPlay={() => setCurrentPlayingAudio('sorrowful')}
+                  onPause={() => setCurrentPlayingAudio(null)}
+                  controls
+                  className="flex-1"
+                  controlsList="nodownload"
+                >
+                  <source src={audioFiles.sorrowful} type="audio/mpeg" />
+                </audio>
+                <button
+                  onClick={() => currentPlayingAudio === 'sorrowful' ? handleAudioStop('sorrowful') : handleAudioPlay('sorrowful')}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors whitespace-nowrap ${
+                    currentPlayingAudio === 'sorrowful'
+                      ? 'bg-red-600 hover:bg-red-700 text-white'
+                      : 'bg-purple-700 hover:bg-purple-800 text-white'
+                  }`}
+                >
+                  {currentPlayingAudio === 'sorrowful' ? (
+                    <>
+                      <Square size={18} fill="currentColor" />
+                      Stop
+                    </>
+                  ) : (
+                    <>
+                      <Play size={18} />
+                      Play
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
-            <button
-              onClick={() => playAudio(audioFiles.sorrowful)}
-              className="flex items-center gap-2 px-4 py-2 bg-purple-700 hover:bg-purple-800 text-white rounded-lg font-semibold transition-colors"
-            >
-              {currentAudio === audioFiles.sorrowful && isPlaying ? (
-                <>
-                  <Pause size={20} />
-                  {language === 'telugu' ? 'పాజ్' : 'Pause'}
-                </>
-              ) : (
-                <>
-                  <Play size={20} />
-                  {language === 'telugu' ? 'ప్లే' : 'Play'}
-                </>
-              )}
-            </button>
           </div>
-          <p className="text-sm text-purple-700 mb-6">
-            {language === 'telugu' ? '(మంగళ, శుక్ర వారములందును, తపస్సు కాలములోని ఆదివారములందును చెప్పబడును)' : '(Tuesday, Friday, and Lenten Sundays)'}
-          </p>
           <ul className="space-y-4 text-amber-900">
             {[
               { te: 'యేసు రక్తచెమట చెమర్చుటను గురించి ధ్యానించుదుము గాక.', en: 'The Agony in the Garden - Meditate on Jesus sweating blood' },
@@ -185,35 +231,51 @@ export default function JapamalPage() {
 
         {/* Glorious Mysteries */}
         <section className="mb-8 rounded-lg p-8">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-2xl font-semibold text-green-900">
-                {language === 'telugu' ? '3. మహిమ దేవరహస్యములు' : '3. Glorious Mysteries'}
-              </h2>
-              <p className="text-sm text-green-700 mt-1">
-                {language === 'telugu' ? '(బుధవారం - జపమాల వినండి)' : '(Wednesday - Listen to Rosary)'}
-              </p>
+          <div className="mb-6">
+            <h2 className="text-2xl font-semibold text-green-900 mb-2">
+              {language === 'telugu' ? '3. మహిమ దేవరహస్యములు' : '3. Glorious Mysteries'}
+            </h2>
+            <p className="text-sm text-green-700 mb-4">
+              {language === 'telugu' ? '(బుధ, ఆదివారములందును, యేసు ఉత్తాన పండుగ నుండి ఆగమన కాలము వరకు వచ్చు ఆదివారములలో చెప్పబడును)' : '(Wednesday, Sunday, and Sundays from Easter to Advent)'}
+            </p>
+            <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+              <div className="flex gap-3 items-center">
+                <audio
+                  ref={(el) => {
+                    if (el) audioRefs.current['glorious'] = el;
+                  }}
+                  onEnded={() => handleAudioEnded('glorious')}
+                  onPlay={() => setCurrentPlayingAudio('glorious')}
+                  onPause={() => setCurrentPlayingAudio(null)}
+                  controls
+                  className="flex-1"
+                  controlsList="nodownload"
+                >
+                  <source src={audioFiles.glorious} type="audio/mpeg" />
+                </audio>
+                <button
+                  onClick={() => currentPlayingAudio === 'glorious' ? handleAudioStop('glorious') : handleAudioPlay('glorious')}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors whitespace-nowrap ${
+                    currentPlayingAudio === 'glorious'
+                      ? 'bg-red-600 hover:bg-red-700 text-white'
+                      : 'bg-green-700 hover:bg-green-800 text-white'
+                  }`}
+                >
+                  {currentPlayingAudio === 'glorious' ? (
+                    <>
+                      <Square size={18} fill="currentColor" />
+                      Stop
+                    </>
+                  ) : (
+                    <>
+                      <Play size={18} />
+                      Play
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
-            <button
-              onClick={() => playAudio(audioFiles.glorious)}
-              className="flex items-center gap-2 px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg font-semibold transition-colors"
-            >
-              {currentAudio === audioFiles.glorious && isPlaying ? (
-                <>
-                  <Pause size={20} />
-                  {language === 'telugu' ? 'పాజ్' : 'Pause'}
-                </>
-              ) : (
-                <>
-                  <Play size={20} />
-                  {language === 'telugu' ? 'ప్లే' : 'Play'}
-                </>
-              )}
-            </button>
           </div>
-          <p className="text-sm text-green-700 mb-6">
-            {language === 'telugu' ? '(బుధ, ఆదివారములందును, యేసు ఉత్తాన పండుగ నుండి ఆగమన కాలము వరకు వచ్చు ఆదివారములలో చెప్పబడును)' : '(Wednesday, Sunday, and Sundays from Easter to Advent)'}
-          </p>
           <ul className="space-y-4 text-amber-900">
             {[
               { te: 'యేసు ఉత్థానమగుటను గురించి ధ్యానించుదుము గాక.', en: 'The Resurrection - Meditate on Jesus rising from the dead' },
@@ -239,35 +301,51 @@ export default function JapamalPage() {
 
         {/* Luminous Mysteries */}
         <section className="mb-12 rounded-lg p-8">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-2xl font-semibold text-blue-900">
-                {language === 'telugu' ? '4. వెలుగు దేవరహస్యములు' : '4. Luminous Mysteries'}
-              </h2>
-              <p className="text-sm text-blue-700 mt-1">
-                {language === 'telugu' ? '(గురువారం - జపమాల వినండి)' : '(Thursday - Listen to Rosary)'}
-              </p>
+          <div className="mb-6">
+            <h2 className="text-2xl font-semibold text-blue-900 mb-2">
+              {language === 'telugu' ? '4. వెలుగు దేవరహస్యములు' : '4. Luminous Mysteries'}
+            </h2>
+            <p className="text-sm text-blue-700 mb-4">
+              {language === 'telugu' ? '(గురువారము నాడు చెప్పబడును)' : '(Thursday)'}
+            </p>
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+              <div className="flex gap-3 items-center">
+                <audio
+                  ref={(el) => {
+                    if (el) audioRefs.current['luminous'] = el;
+                  }}
+                  onEnded={() => handleAudioEnded('luminous')}
+                  onPlay={() => setCurrentPlayingAudio('luminous')}
+                  onPause={() => setCurrentPlayingAudio(null)}
+                  controls
+                  className="flex-1"
+                  controlsList="nodownload"
+                >
+                  <source src={audioFiles.luminous} type="audio/mpeg" />
+                </audio>
+                <button
+                  onClick={() => currentPlayingAudio === 'luminous' ? handleAudioStop('luminous') : handleAudioPlay('luminous')}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors whitespace-nowrap ${
+                    currentPlayingAudio === 'luminous'
+                      ? 'bg-red-600 hover:bg-red-700 text-white'
+                      : 'bg-blue-700 hover:bg-blue-800 text-white'
+                  }`}
+                >
+                  {currentPlayingAudio === 'luminous' ? (
+                    <>
+                      <Square size={18} fill="currentColor" />
+                      Stop
+                    </>
+                  ) : (
+                    <>
+                      <Play size={18} />
+                      Play
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
-            <button
-              onClick={() => playAudio(audioFiles.luminous)}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-semibold transition-colors"
-            >
-              {currentAudio === audioFiles.luminous && isPlaying ? (
-                <>
-                  <Pause size={20} />
-                  {language === 'telugu' ? 'పాజ్' : 'Pause'}
-                </>
-              ) : (
-                <>
-                  <Play size={20} />
-                  {language === 'telugu' ? 'ప్లే' : 'Play'}
-                </>
-              )}
-            </button>
           </div>
-          <p className="text-sm text-blue-700 mb-6">
-            {language === 'telugu' ? '(గురువారము నాడు చెప్పబడును)' : '(Thursday)'}
-          </p>
           <ul className="space-y-4 text-amber-900">
             {[
               { te: 'జోర్డాను నదిలో యేసు బాప్తిస్మము పొందుటను గురించి ధ్యానించుదుము గాక! (మత్తయి 3:13 - 17)', en: 'The Baptism of Jesus in the River Jordan - Meditate on Jesus being baptized (Matthew 3:13-17)' },
@@ -335,13 +413,6 @@ export default function JapamalPage() {
             {language === 'telugu' ? 'తిరిగి వెళ్ళు' : 'Back Home'}
           </Link>
         </div>
-
-        {/* Hidden Audio Element */}
-        <audio
-          ref={audioRef}
-          onEnded={handleAudioEnd}
-          className="hidden"
-        />
       </main>
 
       <footer className="bg-gradient-to-r from-amber-100 to-orange-100 border-t border-amber-200 text-amber-800 py-8 mt-16 text-center">
