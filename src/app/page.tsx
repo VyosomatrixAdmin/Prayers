@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Volume2, Square } from 'lucide-react';
 import { prayers } from '@/data/prayers';
@@ -10,6 +10,7 @@ const ALWAYS_EXPANDED = ['sign-of-cross', 'lords-prayer', 'hail-mary', 'glory-be
 export default function Home() {
   const [language, setLanguage] = useState('telugu');
   const [playingSlug, setPlayingSlug] = useState<string | null>(null);
+  const timeoutIdsRef = useRef<NodeJS.Timeout[]>([]);
 
   const alwaysExpandedPrayers = prayers.filter(p => ALWAYS_EXPANDED.includes(p.slug));
   const collapsiblePrayers = prayers.filter(p => !ALWAYS_EXPANDED.includes(p.slug));
@@ -18,45 +19,45 @@ export default function Home() {
     if (playingSlug === slug) {
       // Stop playing
       window.speechSynthesis.cancel();
+      // Clear all pending timeouts
+      timeoutIdsRef.current.forEach(id => clearTimeout(id));
+      timeoutIdsRef.current = [];
       setPlayingSlug(null);
     } else {
-      // Start playing
+      // Stop any currently playing audio
       window.speechSynthesis.cancel();
+      timeoutIdsRef.current.forEach(id => clearTimeout(id));
+      timeoutIdsRef.current = [];
       
-      // Split text by sentences and add pauses
+      // Start playing
       const sentences = text.match(/[^।.\n]+[।.\n]+/g) || [text];
       
       sentences.forEach((sentence, index) => {
         const utterance = new SpeechSynthesisUtterance(sentence.trim());
         
-        // Set language based on current selection
         if (language === 'telugu') {
           utterance.lang = 'te-IN';
         } else {
           utterance.lang = 'en-US';
         }
         
-        utterance.rate = 0.7; // Slower for peaceful tone
-        utterance.pitch = 0.9; // Slightly lower pitch for calm effect
+        utterance.rate = 0.7;
+        utterance.pitch = 0.9;
         utterance.volume = 1;
         
-        // Add pause between sentences
-        if (index < sentences.length - 1) {
-          utterance.onend = () => {
-            if (index === sentences.length - 1) {
-              setPlayingSlug(null);
-            }
-          };
-        } else {
-          utterance.onend = () => {
+        utterance.onend = () => {
+          if (index === sentences.length - 1) {
             setPlayingSlug(null);
-          };
-        }
+          }
+        };
         
-        // Queue utterances with delay
-        setTimeout(() => {
-          window.speechSynthesis.speak(utterance);
-        }, index * 2500); // 2.5 second pause between sentences
+        const timeoutId = setTimeout(() => {
+          if (playingSlug === slug) {
+            window.speechSynthesis.speak(utterance);
+          }
+        }, index * 2500);
+        
+        timeoutIdsRef.current.push(timeoutId);
       });
       
       setPlayingSlug(slug);

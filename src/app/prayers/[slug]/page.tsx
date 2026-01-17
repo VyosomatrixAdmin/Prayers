@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { ChevronLeft, ChevronRight, Volume2, Square } from 'lucide-react';
 import { prayers } from '@/data/prayers';
@@ -12,6 +12,7 @@ export default function PrayerPage() {
   
   const [language, setLanguage] = useState('telugu');
   const [isPlaying, setIsPlaying] = useState(false);
+  const timeoutIdsRef = useRef<NodeJS.Timeout[]>([]);
   
   const currentPrayer = prayers.find(p => p.slug === slug);
   
@@ -26,8 +27,16 @@ export default function PrayerPage() {
   const handleVoiceClick = () => {
     if (isPlaying) {
       window.speechSynthesis.cancel();
+      // Clear all pending timeouts
+      timeoutIdsRef.current.forEach(id => clearTimeout(id));
+      timeoutIdsRef.current = [];
       setIsPlaying(false);
     } else {
+      // Stop any currently playing audio
+      window.speechSynthesis.cancel();
+      timeoutIdsRef.current.forEach(id => clearTimeout(id));
+      timeoutIdsRef.current = [];
+      
       const text = language === 'telugu' ? currentPrayer.contentTe : currentPrayer.contentEn;
       
       // Split text by sentences and add pauses
@@ -42,8 +51,8 @@ export default function PrayerPage() {
           utterance.lang = 'en-US';
         }
         
-        utterance.rate = 0.7; // Slower for peaceful tone
-        utterance.pitch = 0.9; // Slightly lower pitch for calm effect
+        utterance.rate = 0.7;
+        utterance.pitch = 0.9;
         utterance.volume = 1;
         
         utterance.onend = () => {
@@ -52,10 +61,11 @@ export default function PrayerPage() {
           }
         };
         
-        // Queue utterances with delay
-        setTimeout(() => {
+        const timeoutId = setTimeout(() => {
           window.speechSynthesis.speak(utterance);
-        }, index * 2500); // 2.5 second pause between sentences
+        }, index * 2500);
+        
+        timeoutIdsRef.current.push(timeoutId);
       });
       
       setIsPlaying(true);
