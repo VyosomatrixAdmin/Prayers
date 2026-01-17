@@ -16,10 +16,10 @@ function JapamalContent() {
     0: 'glorious', // Sunday
     1: 'joyful',   // Monday
     2: 'sorrowful', // Tuesday
-    3: 'luminous',  // Wednesday
-    4: 'sorrowful', // Thursday
+    3: 'glorious',  // Wednesday
+    4: 'luminous',  // Thursday
     5: 'sorrowful', // Friday
-    6: 'glorious',  // Saturday
+    6: 'joyful',    // Saturday
   }), []);
 
   const audioFiles = {

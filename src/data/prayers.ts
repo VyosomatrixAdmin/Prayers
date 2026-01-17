@@ -141,6 +141,16 @@ export const prayers = [
   },
   {
     id: 14,
+    slug: 'mother-of-grace',
+    titleTe: "కృపారసముగలమాతా",
+    titleEn: "Prayer to the Mother of Grace",
+    subtitleTe: "కృపారసముగల మాతయై యుండెడు రాజీ!",
+    subtitleEn: "Prayer to the Mother of Grace",
+    contentTe: "కృపారసముగల మాతయై యుండెడు రాజీ!\n\nవందనము\n\nమా జీవమా, మా మధురమా, మా శరణమా! వందనము.\n\nపరదేశులమై యుండెడు మేము ఏవ యొక్క బిడ్డలము మిమ్ము జూచి మొరపెట్టుచున్నాము.\n\nఈ కన్నీటి కనుమయందు ప్రలాపించి యేడ్చెడు మిమ్ము జూచి నిట్టూర్పు విడుచుచున్నాము. అందువలన మా కొరకు మనవి చేసెడు తల్లీ!\n\nమీ దయారసముగల కన్నులను మా మీద త్రిప్పనవధరించండి\n\nఇది గాక ఈ పరదేశము గడిచిన తరువాత ఆశీర్వదింపబడిన మీ గర్భవలమగు జేసునాధుని ప్రత్యక్షమైన దర్శనమును మాకియ్య నవధరించండి.\n\nకృపగల తల్లి! దయారసము గలిగిన తల్లీ! - ఓ మధురమైన కన్య మరియమ్మా!",
+    contentEn: "O Mother of Grace! O Queen of Mercy!\n\nGreetings\n\nO our life, our sweetness, our refuge! Greetings to you.\n\nWe, exiles in this foreign land, turn our eyes towards you.\n\nWeeping and lamenting in this valley of tears, we sigh when we look upon you. Therefore, intercede for us, O Mother!\n\nTurn your merciful eyes upon us.\n\nAnd when this exile is ended, show us the blessed fruit of your womb, Jesus, the Incarnate Word, in the fullness of His presence.\n\nO gracious Mother! O Mother full of compassion! O sweet Virgin Mary!"
+  },
+  {
+    id: 15,
     slug: 'japamala',
     titleTe: "జపమాల",
     titleEn: "Japamala - Rosary",
