@@ -1,17 +1,44 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Play } from 'lucide-react';
 import { prayers } from '@/data/prayers';
 
 const ALWAYS_EXPANDED = ['sign-of-cross', 'lords-prayer', 'hail-mary', 'glory-be', 'creed', 'perfect-contrition'];
+
+// Map days to mystery types
+const dayToMystery = {
+  0: { type: 'glorious', titleTe: 'మహిమ దేవరహస్యములు', titleEn: 'Glorious Mysteries' }, // Sunday
+  1: { type: 'joyful', titleTe: 'సంతోష దేవరహస్యములు', titleEn: 'Joyful Mysteries' }, // Monday
+  2: { type: 'sorrowful', titleTe: 'దుఃఖ దేవరహస్యములు', titleEn: 'Sorrowful Mysteries' }, // Tuesday
+  3: { type: 'luminous', titleTe: 'వెలుగు దేవరహస్యములు', titleEn: 'Luminous Mysteries' }, // Wednesday
+  4: { type: 'sorrowful', titleTe: 'దుఃఖ దేవరహస్యములు', titleEn: 'Sorrowful Mysteries' }, // Thursday (using sorrowful)
+  5: { type: 'sorrowful', titleTe: 'దుఃఖ దేవరహస్యములు', titleEn: 'Sorrowful Mysteries' }, // Friday
+  6: { type: 'glorious', titleTe: 'మహిమ దేవరహస్యములు', titleEn: 'Glorious Mysteries' }, // Saturday
+};
+
+const dayNames = {
+  0: { te: 'ఆదివారం', en: 'Sunday' },
+  1: { te: 'సోమవారం', en: 'Monday' },
+  2: { te: 'మంగళవారం', en: 'Tuesday' },
+  3: { te: 'బుధవారం', en: 'Wednesday' },
+  4: { te: 'గురువారం', en: 'Thursday' },
+  5: { te: 'శుక్రవారం', en: 'Friday' },
+  6: { te: 'శనివారం', en: 'Saturday' },
+};
 
 export default function Home() {
   const [language, setLanguage] = useState('telugu');
 
   const alwaysExpandedPrayers = prayers.filter(p => ALWAYS_EXPANDED.includes(p.slug));
   const collapsiblePrayers = prayers.filter(p => !ALWAYS_EXPANDED.includes(p.slug));
+
+  const todayMystery = useMemo(() => {
+    const today = new Date();
+    const dayOfWeek = today.getDay();
+    return dayToMystery[dayOfWeek as keyof typeof dayToMystery];
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50">
@@ -31,6 +58,29 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {/* Today's Japamala Banner */}
+      <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 py-8 shadow-lg">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="flex items-center justify-between gap-6">
+            <div className="flex-1">
+              <p className="text-white text-sm font-semibold mb-2">
+                {language === 'telugu' ? 'ఈ రోజు' : 'Today'} - {language === 'telugu' ? dayNames[new Date().getDay() as keyof typeof dayNames].te : dayNames[new Date().getDay() as keyof typeof dayNames].en}
+              </p>
+              <h2 className="text-white text-2xl font-bold">
+                {language === 'telugu' ? todayMystery.titleTe : todayMystery.titleEn}
+              </h2>
+            </div>
+            <Link
+              href="/prayers/japamala"
+              className="flex items-center gap-2 px-6 py-3 bg-white text-purple-600 rounded-lg font-semibold hover:bg-gray-100 transition-colors whitespace-nowrap"
+            >
+              <Play size={20} fill="currentColor" />
+              {language === 'telugu' ? 'ఆల్టరు' : 'Listen'}
+            </Link>
+          </div>
+        </div>
+      </div>
 
       <main className="max-w-4xl mx-auto px-6 py-12">
         <h2 className="text-3xl font-light text-amber-900 mb-8 text-center">
