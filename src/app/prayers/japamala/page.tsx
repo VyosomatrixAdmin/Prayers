@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect, Suspense } from 'react';
+import { useState, useRef, useEffect, Suspense, useCallback, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronLeft, Play, Square } from 'lucide-react';
@@ -12,7 +12,7 @@ function JapamalContent() {
   const audioRefs = useRef<{ [key: string]: HTMLAudioElement }>({});
 
   // Map day of week to mystery type
-  const dayToMysteryType = {
+  const dayToMysteryType = useMemo(() => ({
     0: 'glorious', // Sunday
     1: 'joyful',   // Monday
     2: 'sorrowful', // Tuesday
@@ -20,13 +20,41 @@ function JapamalContent() {
     4: 'sorrowful', // Thursday
     5: 'sorrowful', // Friday
     6: 'glorious',  // Saturday
-  };
+  }), []);
 
   const audioFiles = {
     joyful: '/audio/rosary-monday.mp3',
     sorrowful: '/audio/rosary-friday.mp3',
     glorious: '/audio/rosary-wednesday.mp3',
     luminous: '/audio/rosary-thursday.mp3',
+  };
+
+  // Stop all audio and play the selected one
+  const handleAudioPlay = useCallback((audioKey: string) => {
+    // Stop all other audio files
+    Object.keys(audioRefs.current).forEach((key) => {
+      if (key !== audioKey && audioRefs.current[key]) {
+        audioRefs.current[key].pause();
+        audioRefs.current[key].currentTime = 0;
+      }
+    });
+
+    // Play the selected audio
+    if (audioRefs.current[audioKey]) {
+      audioRefs.current[audioKey].play().catch(() => {
+        console.error(`Failed to play audio: ${audioKey}`);
+      });
+      setCurrentPlayingAudio(audioKey);
+    }
+  }, []);
+
+  // Stop the selected audio
+  const handleAudioStop = (audioKey: string) => {
+    if (audioRefs.current[audioKey]) {
+      audioRefs.current[audioKey].pause();
+      audioRefs.current[audioKey].currentTime = 0;
+      setCurrentPlayingAudio(null);
+    }
   };
 
   // Auto-play on load if day parameter is present
@@ -49,35 +77,7 @@ function JapamalContent() {
         }, 500);
       }, 100);
     }
-  }, [searchParams]);
-
-  // Stop all audio and play the selected one
-  const handleAudioPlay = (audioKey: string) => {
-    // Stop all other audio files
-    Object.keys(audioRefs.current).forEach((key) => {
-      if (key !== audioKey && audioRefs.current[key]) {
-        audioRefs.current[key].pause();
-        audioRefs.current[key].currentTime = 0;
-      }
-    });
-
-    // Play the selected audio
-    if (audioRefs.current[audioKey]) {
-      audioRefs.current[audioKey].play().catch(() => {
-        console.error(`Failed to play audio: ${audioKey}`);
-      });
-      setCurrentPlayingAudio(audioKey);
-    }
-  };
-
-  // Stop the selected audio
-  const handleAudioStop = (audioKey: string) => {
-    if (audioRefs.current[audioKey]) {
-      audioRefs.current[audioKey].pause();
-      audioRefs.current[audioKey].currentTime = 0;
-      setCurrentPlayingAudio(null);
-    }
-  };
+  }, [searchParams, dayToMysteryType, handleAudioPlay]);
 
   // Handle audio end event
   const handleAudioEnded = (audioKey: string) => {
