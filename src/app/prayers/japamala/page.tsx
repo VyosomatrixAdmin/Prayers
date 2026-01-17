@@ -1,0 +1,356 @@
+'use client';
+
+import { useState, useRef } from 'react';
+import Link from 'next/link';
+import { ChevronLeft } from 'lucide-react';
+import { Play, Pause } from 'lucide-react';
+
+export default function JapamalPage() {
+  const [language, setLanguage] = useState('telugu');
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentAudio, setCurrentAudio] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const audioFiles = {
+    joyful: '/rosary-monday.mp3',
+    sorrowful: '/rosary-tuesday.mp3',
+    glorious: '/rosary-wednesday.mp3',
+    luminous: '/rosary-thursday.mp3',
+  };
+
+  const playAudio = (audioPath: string) => {
+    if (audioRef.current) {
+      if (currentAudio === audioPath && isPlaying) {
+        audioRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        audioRef.current.src = audioPath;
+        audioRef.current.play();
+        setIsPlaying(true);
+        setCurrentAudio(audioPath);
+      }
+    }
+  };
+
+  const handleAudioEnd = () => {
+    setIsPlaying(false);
+    setCurrentAudio(null);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50">
+      <header className="bg-gradient-to-r from-amber-100 to-orange-100 border-b border-amber-200 py-8">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="flex items-center justify-between mb-6">
+            <Link href="/" className="text-amber-700 hover:text-amber-900 font-semibold flex items-center gap-2">
+              <ChevronLeft size={20} />
+              {language === 'telugu' ? 'తిరిగి వెళ్ళు' : 'Back'}
+            </Link>
+            <button
+              onClick={() => setLanguage(language === 'telugu' ? 'english' : 'telugu')}
+              className="px-6 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-semibold transition-colors"
+            >
+              {language === 'telugu' ? 'English' : 'Telugu'}
+            </button>
+          </div>
+          <div>
+            <h1 className="text-5xl font-light text-amber-900">జపమాల</h1>
+            <p className="text-lg text-amber-700">Japamala - The Holy Rosary</p>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto px-6 py-12">
+        {/* Introduction */}
+        <section className="mb-12 rounded-lg p-8">
+          <h2 className="text-3xl font-light text-amber-900 mb-6">
+            {language === 'telugu' ? '' : ''}
+          </h2>
+          <div className="space-y-4 text-amber-900 leading-relaxed">
+            {language === 'telugu' ? (
+              <>
+                <p>
+                  మితిలేని సకల మేలుల స్వభావము కలిగిన ఏక సర్వేశ్వరా! దేవరవారి సన్నిధిలో జపము చేయుటకు నేను ప్రాప్తుడను గాను, అయినను మీ మితిలేని కృపను నమ్ముకొని మీకు మహిమగాను దేవమాతకు స్తోత్రముగాను ఈ ఏబదిమూడు పూసల జపము పరాకులేక భక్తితో చేసికొనుటకు మీ సहాయము దయచేయ నవధరించండి.
+                </p>
+                <p>
+                  సకల పుణ్యములకు విశ్వాస పుణ్యము మూలమై యుండుట వలన ముందుగా విశ్వాస సంగ్రహము వేడుకొనుదుము గాక.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  O Almighty God, possessing infinite goodness! I am unworthy to pray in Your presence. Yet, trusting in Your infinite mercy and glory of the Mother of God, I humbly beseech Your aid to recite this holy rosary with sincere devotion.
+                </p>
+                <p>
+                  Since faith is the foundation of all virtues, let us first invoke the grace of faith.
+                </p>
+              </>
+            )}
+          </div>
+        </section>
+
+        {/* Joyful Mysteries */}
+        <section className="mb-8 rounded-lg p-8">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 className="text-2xl font-semibold text-rose-900">
+                {language === 'telugu' ? '1. సంతోష దేవరహస్యములు' : '1. Joyful Mysteries'}
+              </h2>
+              <p className="text-sm text-rose-700 mt-1">
+                {language === 'telugu' ? '(సోమవారం - జపమాల వినండి)' : '(Monday - Listen to Rosary)'}
+              </p>
+            </div>
+            <button
+              onClick={() => playAudio(audioFiles.joyful)}
+              className="flex items-center gap-2 px-4 py-2 bg-rose-700 hover:bg-rose-800 text-white rounded-lg font-semibold transition-colors"
+            >
+              {currentAudio === audioFiles.joyful && isPlaying ? (
+                <>
+                  <Pause size={20} />
+                  {language === 'telugu' ? 'పాజ్' : 'Pause'}
+                </>
+              ) : (
+                <>
+                  <Play size={20} />
+                  {language === 'telugu' ? 'ప్లే' : 'Play'}
+                </>
+              )}
+            </button>
+          </div>
+          <p className="text-sm text-rose-700 mb-6">
+            {language === 'telugu' ? '(సోమ, శనివారములందును, ఆగమనకాలములోని ఆదివారములందును చెప్పబడును)' : '(Monday, Saturday, and Advent Sundays)'}
+          </p>
+          <ul className="space-y-4 text-amber-900">
+            {[
+              { te: 'గాబ్రియేలు సన్మనస్కుడు దేవమాతకు మంగళవార్త చెప్పుటను గురించి ధ్యానించుదుము గాక!', en: 'The Annunciation - Meditate on Gabriel announcing to Mary' },
+              { te: 'దేవమాత పునీత ఎలిజబెత్తమ్మను సంధించుటను గురించి ధ్యానించుదుము గాక.', en: 'The Visitation - Meditate on Mary visiting Elizabeth' },
+              { te: 'యేసు పుట్టుకను గురించి ధ్యానించుదుము గాక.', en: 'The Birth of Jesus - Meditate on the Nativity' },
+              { te: 'బాలయేసు దేవాలయములో కానుకగా నొప్పగింప బడుటను గురించి ధ్యానించుదుము గాక.', en: 'The Presentation at the Temple - Meditate on Jesus presented to the Lord' },
+              { te: 'దేవమాత కానక పోయిన బాల యేసువును దేవాలయములో కనుగొనుటను గురించి ధ్యానించుదుము గాక.', en: 'Finding Jesus in the Temple - Meditate on Mary finding Jesus at age twelve' }
+            ].map((mystery, idx) => (
+              <li key={idx} className="pl-4 py-2">
+                <span className="font-semibold">{idx + 1}. </span>
+                {language === 'telugu' ? mystery.te : mystery.en}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Sorrowful Mysteries */}
+        <section className="mb-8 rounded-lg p-8">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 className="text-2xl font-semibold text-purple-900">
+                {language === 'telugu' ? '2. దుఃఖ దేవరహస్యములు' : '2. Sorrowful Mysteries'}
+              </h2>
+              <p className="text-sm text-purple-700 mt-1">
+                {language === 'telugu' ? '(మంగళవారం - జపమాల వినండి)' : '(Tuesday - Listen to Rosary)'}
+              </p>
+            </div>
+            <button
+              onClick={() => playAudio(audioFiles.sorrowful)}
+              className="flex items-center gap-2 px-4 py-2 bg-purple-700 hover:bg-purple-800 text-white rounded-lg font-semibold transition-colors"
+            >
+              {currentAudio === audioFiles.sorrowful && isPlaying ? (
+                <>
+                  <Pause size={20} />
+                  {language === 'telugu' ? 'పాజ్' : 'Pause'}
+                </>
+              ) : (
+                <>
+                  <Play size={20} />
+                  {language === 'telugu' ? 'ప్లే' : 'Play'}
+                </>
+              )}
+            </button>
+          </div>
+          <p className="text-sm text-purple-700 mb-6">
+            {language === 'telugu' ? '(మంగళ, శుక్ర వారములందును, తపస్సు కాలములోని ఆదివారములందును చెప్పబడును)' : '(Tuesday, Friday, and Lenten Sundays)'}
+          </p>
+          <ul className="space-y-4 text-amber-900">
+            {[
+              { te: 'యేసు రక్తచెమట చెమర్చుటను గురించి ధ్యానించుదుము గాక.', en: 'The Agony in the Garden - Meditate on Jesus sweating blood' },
+              { te: 'జూదులు యేసును రాతి స్తంభమునకు కట్టి కొట్టుటను గురించి ధ్యానించుదుము గాక.', en: 'The Scourging at the Pillar - Meditate on Jesus being scourged' },
+              { te: 'జూదులు యేసు ప్రభుని తిరుశిరస్సున ముండ్ల కిరీటము పెట్టి కొట్టుటను గురించి ధ్యానించుదుముగాక.', en: 'The Crowning with Thorns - Meditate on the crown of thorns' },
+              { te: 'జేసువు నీవను మోసుకొని పోవుటను గురించి ధ్యానించుదుము గాక.', en: 'The Carrying of the Cross - Meditate on Jesus carrying His cross' },
+              { te: 'జేసు సిలువ మీద కొట్టబడి మరణము పొందుటను గురించి ధ్యానించుదుము గాక.', en: 'The Crucifixion - Meditate on Jesus dying on the cross' }
+            ].map((mystery, idx) => (
+              <li key={idx} className="pl-4 py-2">
+                <span className="font-semibold">{idx + 1}. </span>
+                {language === 'telugu' ? mystery.te : mystery.en}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Glorious Mysteries */}
+        <section className="mb-8 rounded-lg p-8">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 className="text-2xl font-semibold text-green-900">
+                {language === 'telugu' ? '3. మహిమ దేవరహస్యములు' : '3. Glorious Mysteries'}
+              </h2>
+              <p className="text-sm text-green-700 mt-1">
+                {language === 'telugu' ? '(బుధవారం - జపమాల వినండి)' : '(Wednesday - Listen to Rosary)'}
+              </p>
+            </div>
+            <button
+              onClick={() => playAudio(audioFiles.glorious)}
+              className="flex items-center gap-2 px-4 py-2 bg-green-700 hover:bg-green-800 text-white rounded-lg font-semibold transition-colors"
+            >
+              {currentAudio === audioFiles.glorious && isPlaying ? (
+                <>
+                  <Pause size={20} />
+                  {language === 'telugu' ? 'పాజ్' : 'Pause'}
+                </>
+              ) : (
+                <>
+                  <Play size={20} />
+                  {language === 'telugu' ? 'ప్లే' : 'Play'}
+                </>
+              )}
+            </button>
+          </div>
+          <p className="text-sm text-green-700 mb-6">
+            {language === 'telugu' ? '(బుధ, ఆదివారములందును, యేసు ఉత్తాన పండుగ నుండి ఆగమన కాలము వరకు వచ్చు ఆదివారములలో చెప్పబడును)' : '(Wednesday, Sunday, and Sundays from Easter to Advent)'}
+          </p>
+          <ul className="space-y-4 text-amber-900">
+            {[
+              { te: 'యేసు ఉత్థానమగుటను గురించి ధ్యానించుదుము గాక.', en: 'The Resurrection - Meditate on Jesus rising from the dead' },
+              { te: 'యేసు మోక్షారోహణమగుటను గురించి ధ్యానించుదుము గాక.', en: 'The Ascension - Meditate on Jesus ascending to heaven' },
+              { te: 'పవిత్రాత్మ యొక్క సర్వేశ్వరుడు అపోస్తుల మీద వేంచేసి వచ్చుటను గురించి ధ్యానించుదుము గాక.', en: 'The Descent of the Holy Spirit - Meditate on Pentecost' },
+              { te: 'దేవమాత ఆత్మ శరీరములతో మోక్షమునకు ఎత్తబడుటను గురించి ధ్యానించుదుముగాక.', en: 'The Assumption of Mary - Meditate on Mary taken body and soul to heaven' },
+              { te: 'దేవమాత పరలోక, భూలోక రాజ్ఞిగా స్థాపించబడుటను గురించి ధ్యానించుదుముగాక.', en: 'The Coronation of Mary - Meditate on Mary crowned as Queen of Heaven and Earth' }
+            ].map((mystery, idx) => (
+              <li key={idx} className="pl-4 py-2">
+                <span className="font-semibold">{idx + 1}. </span>
+                {language === 'telugu' ? mystery.te : mystery.en}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 pt-6 border-t border-gray-200">
+            <p className="text-amber-900 leading-relaxed italic text-sm">
+              {language === 'telugu'
+                ? 'అతిదూత యగు పునీత మిఖాయేలా! దేవదూత యగు పునీత గాబ్రియేలా! అపోస్తులు లైన పున ీత రాయప్ప, అర్లప్ప, యాగప్ప అనెడు వారలారా మేమెంత పాపాత్ములుగా నుండినను మేము వేడుకొనిన ఈ జపమాలను దేవమాత పాదముల చెంత మీ స్తోత్రముతో నొకటిగా జేర్చి కానుకగా సమర్పించుడని మిమ్ము చూచి ప్రార్థించు చున్నాము. ఆమెన్.'
+                : 'O great Archangel Michael! O divine messenger Gabriel! O holy apostles—Peter, Paul, and James—however sinful we may be, we humbly offer this rosary to the feet of the Mother of God, together with your praise, as a precious gift. We beseech you, looking upon us with compassion. Amen.'}
+            </p>
+          </div>
+        </section>
+
+        {/* Luminous Mysteries */}
+        <section className="mb-12 rounded-lg p-8">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 className="text-2xl font-semibold text-blue-900">
+                {language === 'telugu' ? '4. వెలుగు దేవరహస్యములు' : '4. Luminous Mysteries'}
+              </h2>
+              <p className="text-sm text-blue-700 mt-1">
+                {language === 'telugu' ? '(గురువారం - జపమాల వినండి)' : '(Thursday - Listen to Rosary)'}
+              </p>
+            </div>
+            <button
+              onClick={() => playAudio(audioFiles.luminous)}
+              className="flex items-center gap-2 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-semibold transition-colors"
+            >
+              {currentAudio === audioFiles.luminous && isPlaying ? (
+                <>
+                  <Pause size={20} />
+                  {language === 'telugu' ? 'పాజ్' : 'Pause'}
+                </>
+              ) : (
+                <>
+                  <Play size={20} />
+                  {language === 'telugu' ? 'ప్లే' : 'Play'}
+                </>
+              )}
+            </button>
+          </div>
+          <p className="text-sm text-blue-700 mb-6">
+            {language === 'telugu' ? '(గురువారము నాడు చెప్పబడును)' : '(Thursday)'}
+          </p>
+          <ul className="space-y-4 text-amber-900">
+            {[
+              { te: 'జోర్డాను నదిలో యేసు బాప్తిస్మము పొందుటను గురించి ధ్యానించుదుము గాక! (మత్తయి 3:13 - 17)', en: 'The Baptism of Jesus in the River Jordan - Meditate on Jesus being baptized (Matthew 3:13-17)' },
+              { te: 'కానాపల్లి వివాహ విందులో యేసు నీటిని ద్రాక్షరసముగా మార్చుటను గురించి ధ్యానించుదుము గాక! (యోహాను 2:1-12)', en: 'The Miracle at Cana - Meditate on Jesus turning water into wine (John 2:1-12)' },
+              { te: 'యేసు దైవరాజ్యమును, హృదయపరివర్తన మును ప్రకటించుటను గురించి ధ్యానించుదుముగాక! (మార్కు 1:14-15)', en: 'The Proclamation of the Kingdom of God - Meditate on Jesus announcing the kingdom (Mark 1:14-15)' },
+              { te: 'యేసు తాబోరు పర్వతముపై దివ్యరూపము దాల్చుట గురించి ధ్యానించుదుముగాక! (లూకా 9:35)', en: 'The Transfiguration on Mount Tabor - Meditate on Jesus being transfigured (Luke 9:35)' },
+              { te: 'పాస్కాపరమ రహస్యమును, దివ్య సంస్కార మును సూచించు, దివ్యసత్ప్రసాద సంస్థాప నమును గురించి ధ్యానించుదుముగాక!', en: 'The Institution of the Eucharist - Meditate on the Last Supper and the institution of Holy Communion' }
+            ].map((mystery, idx) => (
+              <li key={idx} className="pl-4 py-2">
+                <span className="font-semibold">{idx + 1}. </span>
+                {language === 'telugu' ? mystery.te : mystery.en}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Prayer to Mary */}
+        <section className="mb-12 rounded-lg p-8">
+          <h2 className="text-2xl font-semibold text-amber-900 mb-6 text-center">
+            {language === 'telugu' ? 'కృపారసముగలమాతా' : 'Prayer to the Mother of Grace'}
+          </h2>
+          <div className="max-w-2xl mx-auto space-y-4 text-amber-900">
+            {language === 'telugu' ? (
+              <>
+                <p className="font-semibold text-center">కృపారసముగల మాతయై యుండెడు రాజీ!</p>
+                <div className="space-y-3 text-sm leading-relaxed">
+                  <div>
+                    <p className="font-semibold mb-2">వందనము</p>
+                    <p>మా జీవమా, మా మధురమా, మా శరణమా! వందనము.</p>
+                    <p className="mt-2">పరదేశులమై యుండెడు మేము ఏవ యొక్క బిడ్డలము మిమ్ము జూచి మొరపెట్టుచున్నాము.</p>
+                    <p className="mt-2">ఈ కన్నీటి కనుమయందు ప్రలాపించి యేడ్చెడు మిమ్ము జూచి నిట్టూర్పు విడుచుచున్నాము. అందువలన మా కొరకు మనవి చేసెడు తల్లీ!</p>
+                  </div>
+                  <div className="pl-4 py-2">
+                    <p>• మీ దయారసముగల కన్నులను మా మీద త్రిప్పనవధరించండి</p>
+                    <p className="mt-2">ఇది గాక ఈ పరదేశము గడిచిన తరువాత ఆశీర్వదింపబడిన మీ గర్భవలమగు జేసునాధుని ప్రత్యక్షమైన దర్శనమును మాకియ్య నవధరించండి.</p>
+                  </div>
+                  <p className="text-center font-semibold mt-4">కృపగల తల్లి! దయారసము గలిగిన తల్లీ! - ఓ మధురమైన కన్య మరియమ్మా!</p>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="font-semibold text-center">O Mother Full of Grace, Queen of Mercy!</p>
+                <div className="space-y-3 text-sm leading-relaxed">
+                  <div>
+                    <p className="font-semibold mb-2">Salutation</p>
+                    <p>Our life, our sweetness, our refuge—we salute you.</p>
+                    <p className="mt-2">We, who are exiles in this foreign land, look to you with hope and longing.</p>
+                    <p className="mt-2">In this valley of tears, we cry out to you with sighs of sorrow. Therefore, dear Mother, pray for us!</p>
+                  </div>
+                  <div className="pl-4 py-2">
+                    <p>• Turn your merciful eyes upon us</p>
+                    <p className="mt-2">And after this exile is over, show us the blessed fruit of your womb, Jesus, in His glorious presence.</p>
+                  </div>
+                  <p className="text-center font-semibold mt-4">O Merciful Mother! O Mother of Compassion! O Sweet Virgin Mary!</p>
+                </div>
+              </>
+            )}
+          </div>
+        </section>
+
+        {/* Navigation */}
+        <div className="flex justify-between items-center pt-8 border-t border-amber-200">
+          <Link href="/" className="flex items-center gap-2 px-6 py-3 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg font-semibold transition-colors">
+            <ChevronLeft size={20} />
+            {language === 'telugu' ? 'తిరిగి వెళ్ళు' : 'Back Home'}
+          </Link>
+        </div>
+
+        {/* Hidden Audio Element */}
+        <audio
+          ref={audioRef}
+          onEnded={handleAudioEnd}
+          className="hidden"
+        />
+      </main>
+
+      <footer className="bg-gradient-to-r from-amber-100 to-orange-100 border-t border-amber-200 text-amber-800 py-8 mt-16 text-center">
+        <p className="text-sm">
+          {language === 'telugu'
+            ? 'జపమాల ద్వారా దేవమాతకు ఆరాధన చేయండి మరియు ఆధ్యాత్మిక శాంతిని పొందండి'
+            : 'Worship the Mother of God through Japamala and find spiritual peace'}
+        </p>
+      </footer>
+    </div>
+  );
+}
